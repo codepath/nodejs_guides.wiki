@@ -23,8 +23,8 @@ Read about our [mission to change the way engineers learn new technologies](http
 
 ## Server Structure
 
-[[Server Project Basics]]
-[[Server Architecture]]
+* [[Server Project Basics]]
+* [[Server Architecture]]
 
 ## Credits
 
