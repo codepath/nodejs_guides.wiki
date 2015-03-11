@@ -6,7 +6,13 @@ This document is a quick guide to preparing for iOS Development.
 
 Officially, it's pronounced "node dot js", but you may get some skew glances if you say that in real life.
 
-### Recommended:
+### Which Version?
+
+Node.js follows an even/odd [semver](http://semver.org) versioning scheme; Odd minor numbers (e.g., 0.9, 0.11) are used for unstable branch development, while even minor numbers (e.g., 0.10, 0.12) are used for stable branch development. Stable branch patch versions are backwards compatible, while unstable patch versions are often breaking.
+
+Typically you'll use latest node.js stable. However, at this moment in time, io.js is recommended since it is cross-compatible and comes with a much newer version of V8.
+
+### Recommended Installation Path:
 
 [NVM](https://github.com/creationix/nvm) supports nearly every version of node.js and io.js, and enables both quick transitions between versions and switching on a session basis.
 
@@ -15,11 +21,86 @@ nvm install iojs          #Install latest io.js
 nvm alias default iojs    # Set io.js to load on every session
 ```
 
-Or download them directly:
+### Alternative Installation Paths:
+
 [Latest node.js](https://nodejs.org)
+
 [Latest io.js](https://iojs.org/en/index.html)
 
-## Install the Babel Transpolar
+## Verify Install
 
 ```
-npm install -g babeljs
+npm install -g npm@latest    # Just for verification
+
+# If that fails, execute the following commands:
+mkdir ~/.npmprefix && npm config set prefix ~/.npmprefix
+
+# For OSX
+echo 'export PATH=`npm config get prefix`/bin:$PATH' >> ~/.bash_profile && source ~/.bash_profile
+# For Linux
+echo 'export PATH=`npm config get prefix`/bin:$PATH' >> ~/.bashrc && source ~/.bashrc
+```
+
+## Install the Babel ESNext Transpilar
+
+The new JavaScript language features in [ESNext](https://babeljs.io/docs/learn-es6/) will eventually make it into V8, on which node.js and io.js run. Rather than waiting for V8 to support ESNext, we'll use [Babel](https://babeljs.io/docs/using-babel/) to [transpile](http://en.wikipedia.org/wiki/Source-to-source_compiler) ESNext code into a version JavaScript currently supported by node.js and io.js.
+
+```
+npm install -g babel                                                # Install Babel
+echo "alias bode='babel-node --experimental'" >> ~/.bash_profile    # Alias babel-node to bode
+bode -e 'console.log(`hello`)'                                      # Use ESNext today
+```
+
+## Install ESLint
+
+To avoid common mistakes, we'll use [eslint](http://eslint.org/docs/rules/) to lint our code throughout development.
+
+```
+npm install -g eslint
+```
+
+Typically, we won't run eslint directly. Instead, we will will depend on IDE or text editor integration. 
+
+For ESLint configuration, we'll expect a .eslintrc file to exist at the root of our project (`SublimeLinter-eslint` will also pick it up from `~/.eslintrc`). We recommended the following [.eslintrc](../blob/master/.eslintrc): 
+
+```json
+{
+  "env": {
+    "node": true,
+    "es6": true
+  },
+  "parser": "babel-eslint",
+  "rules": {
+    "no-throw-literal": 1,
+    "strict": "never",
+    "semi": [2, "never"],
+    "quotes": "single",
+    "no-var": 1,
+    "eol-last": 1,
+    "no-new-require": 1,
+    "no-sync": 1,
+    "no-mixed-requires": [1, false]
+  }
+}
+```
+
+## Install an Editor
+
+### Recommended: Sublime Text
+
+1. [Sublime Text 3](http://www.sublimetext.com)
+1. [Sublime Package Control](https://packagecontrol.io/installation)
+1. [SublimeLinter](https://github.com/SublimeLinter/SublimeLinter3)
+1. [SublimeLinter-contrib-eslint](https://github.com/roadhump/SublimeLinter-eslint)
+1. [babel-eslint](https://github.com/babel/babel-eslint)
+
+    ```
+    npm install -g eslint babel babel-eslint
+    ```
+1. [Sublime Babel](https://github.com/babel/babel-sublime)
+
+### IDE Alternatives (in order)
+
+* [Jetbrains WebStorm](https://www.jetbrains.com/webstorm/) ($50 after trial) ([Features](https://www.jetbrains.com/webstorm/features/#nodejs), [Configuration](https://www.jetbrains.com/idea/help/running-and-debugging-node-js.html))
+* [Jetbrains IntelliJ](https://www.jetbrains.com/idea) ($199 after trial) ([Features](https://www.jetbrains.com/idea/features/nodejs.html), [Configuration](https://www.jetbrains.com/idea/help/running-and-debugging-node-js.html))
+* [Nodeclipse](http://www.nodeclipse.org) (Free)
