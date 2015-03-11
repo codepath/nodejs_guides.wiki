@@ -2,6 +2,10 @@
 
 This document is a quick guide to preparing for iOS Development.
 
+## Documentation
+
+See the [node.js API](https://nodejs.org/api/all.html) and [npm](https://docs.npmjs.com) documentation.
+
 ## Download Node.js or IO.js
 
 Officially, it's pronounced "node dot js", but you may get some skew glances if you say that in real life.
