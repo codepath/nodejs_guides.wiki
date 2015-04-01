@@ -49,11 +49,12 @@ npm install -g npm@latest    # Ensure latest npm is installed
 
 # If that fails, execute the following commands:
 mkdir ~/.npmprefix && npm config set prefix ~/.npmprefix
+npmpath='export PATH=`npm config get prefix`/bin:$PATH'
 
 # For OSX
-echo 'export PATH=`npm config get prefix`/bin:$PATH' >> ~/.bash_profile && source ~/.bash_profile
+echo $npmpath >> ~/.bash_profile && source ~/.bash_profile
 # For Linux
-echo 'export PATH=`npm config get prefix`/bin:$PATH' >> ~/.bashrc && source ~/.bashrc
+echo $npmpath >> ~/.bashrc && source ~/.bashrc
 ```
 
 ## Install the Babel ESNext Transpiler
