@@ -31,7 +31,7 @@ Since semver explicitly defines no rules for 0.\*.\* releases, node.js versionin
 
 [NVM](https://github.com/creationix/nvm) supports nearly every version of node.js and io.js, and enables both quick transitions between versions and switching on a session basis.
 
-```
+```bash
 nvm install iojs          # Install latest io.js
 nvm alias default iojs    # Set io.js to load on every session
 ```
@@ -44,7 +44,7 @@ nvm alias default iojs    # Set io.js to load on every session
 
 ## Verify Install
 
-```
+```bash
 npm install -g npm@latest    # Ensure latest npm is installed
 
 # If that fails, execute the following commands:
@@ -61,7 +61,7 @@ echo $npmpath >> ~/.bashrc && source ~/.bashrc
 
 The new JavaScript language features in [ESNext](https://babeljs.io/docs/learn-es6/) will eventually make it into V8, on which node.js and io.js run. Rather than wait for V8 to support ESNext, we'll use [Babel](https://babeljs.io/docs/using-babel/) to [transpile](http://en.wikipedia.org/wiki/Source-to-source_compiler) ESNext code into a JavaScript version currently supported by node.js and io.js.
 
-```
+```bash
 npm install -g babel                                 # Install Babel
 bodealias="alias bode='babel-node --experimental'"   # Alias babel-node to bode
 echo $bodealias >> ~/.bash_profile                   # Persist alias
@@ -72,7 +72,7 @@ bode -e 'console.log(`hello`)'                       # Use ESNext today
 
 To avoid common mistakes, we'll use [eslint](http://eslint.org/docs/rules/) to lint our code throughout development.
 
-```
+```bash
 npm install -g eslint
 ```
 
@@ -113,7 +113,7 @@ Sublime Text setup steps:
 1. [SublimeLinter-contrib-eslint](https://github.com/roadhump/SublimeLinter-eslint)
 1. [babel-eslint](https://github.com/babel/babel-eslint)
 
-    ```
+    ```bash
     npm install -g eslint babel babel-eslint
     ```
 1. [Sublime Babel](https://github.com/babel/babel-sublime)
