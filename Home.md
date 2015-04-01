@@ -18,13 +18,64 @@ Read about our [mission to change the way engineers learn new technologies](http
 ## Runtime
 
 * [[JavaScript Basics]]
-* [[Intermediate JavaScript]]
-* [[Node.js Basics]]
+* [[Intermediate JavaScript|JavaScript Intermediate]]
+* [[Node.js Basics|Nodejs Basics]]
 
 ## Server Structure
 
 * [[Server Project Basics]]
 * [[Server Architecture]]
+
+# Great External Resources
+
+**Node.js:**
+
+* Documentation:
+	* The official [Node.js API Documentation](https://nodejs.org/api/all.html)
+	* The official [NPM API Documentation](https://docs.npmjs.com)
+* Free Online Books:
+	* [JavaScript and Node FUNdamentals](https://leanpub.com/jsfun/read) by Azat Mardan
+	* [Art of Node](https://github.com/maxogden/art-of-node#the-art-of-node) by Max Ogden
+* Primers:
+	* [Stream Handbook](https://github.com/substack/stream-handbook#introduction)
+* Newsletters:
+	* [Node Weekly](http://nodeweekly.com/issues)
+* Tutorials
+	* [nodeschool.io](http://nodeschool.io) (Amazing self-paced tutorials!) (Mixed)
+* Blogs:
+	* [StrongLoop](https://strongloop.com/strongblog/) (Intermediate)
+* Blog Posts:
+	* [Control-flow with Callbacks, Promises and yield (async/await)](https://strongloop.com/strongblog/node-js-callback-hell-promises-generators/?utm_source=nodeweekly&utm_medium=email) by StrongLoop (Basic)
+	* [EventEmitter](http://code.tutsplus.com/tutorials/using-nodes-event-module--net-35941) by Andrew Burgess (Basic)
+	* [module.exports](http://openmymind.net/2012/2/3/Node-Require-and-Exports/) by Karl Seguin
+	* [Promises in Node.js with Q](https://strongloop.com/strongblog/promises-in-node-js-with-q-an-alternative-to-callbacks/)
+	* [Introduction to npm](http://howtonode.org/introduction-to-npm) (Basic)
+	* [NPM tricks](http://www.devthought.com/2012/02/17/npm-tricks/) (Basic)
+	* [Debugging with Node-Inspector](https://strongloop.com/strongblog/whats-new-nodejs-v0-12-debugging-clusters/) (Basic)
+* Videos:
+	* [Debugging node.js with node-inspector](https://www.youtube.com/watch?v=03qGA-GJXjI) (Basic)
+* Podcasts:
+	* [NodeUp](http://nodeup.com)
+* Tools:
+	* [Babel.js ESNext Transpiler](http://babeljs.io)
+
+**JavaScript:**
+
+* Free Online Books:
+	* [A Very Large Collection](http://jsbooks.revolunet.com) (includes most of the books below)
+	* [Eloquent JavaScript](http://eloquentjavascript.net) by Marijn Haverbeke (Basic/Intermediate)
+	* [JavaScript Allonge](https://leanpub.com/javascript-allonge/read) by Reg "Raganwald" Braithwaite (Basic/Intermediate)
+	* [You Don't Know JS](https://github.com/getify/You-Dont-Know-JS/blob/master/README.md#you-dont-know-js-book-series) by Kyle Simpson (Intermediate)
+	* [Advanced JavaScript Fundamentals](http://blog.buymeasoda.com/advanced-javascript-fundamentals/) by Ian Hill (Advanced)
+* Primers:
+	* [JavaScript Garden](http://bonsaiden.github.io/JavaScript-Garden/) (Basic)
+	* [JavaScript Promises](http://www.html5rocks.com/en/tutorials/es6/promises/) (Basic/Intermediate)
+	* [Promises](https://www.promisejs.org) by Forbes Lindesay (Basic)
+* Newsletters:
+	* [JavaScript Weekly](http://javascriptweekly.com/issues) (Mixed)
+* Blogs:
+	* [Perfection Kills](http://perfectionkills.com) by Kangax (Advanced)
+	
 
 ## Credits
 
