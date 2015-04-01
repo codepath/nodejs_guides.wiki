@@ -1,6 +1,6 @@
 ## Overview
 
-This document is a quick guide to preparing for iOS Development.
+This document is a quick guide to preparing for mode.js Development.
 
 ## Documentation
 
@@ -8,13 +8,24 @@ See the [node.js API](https://nodejs.org/api/all.html) and [npm](https://docs.np
 
 ## Download Node.js or IO.js
 
-Officially, it's pronounced "node dot js", but you may get some skew glances if you say that in real life.
+Officially, it's pronounced "node dot js", but you may get some skew glances when saying that in real life.
 
 ### Which Version?
 
-Node.js follows an even/odd [semver](http://semver.org) versioning scheme; Odd minor numbers (e.g., 0.9, 0.11) are used for unstable branch development, while even minor numbers (e.g., 0.10, 0.12) are used for stable branch development. Stable branch patch versions are backwards compatible, while unstable patch versions are often breaking.
+Typically you'll use latest node.js stable. However, at this moment in time, io.js is recommended since it is cross-compatible with node.js and comes with a much newer version of V8.
 
-Typically you'll use latest node.js stable. However, at this moment in time, io.js is recommended since it is cross-compatible and comes with a much newer version of V8.
+**A Note on Semver:**
+
+Semver versioning uses a 3 number hierarchy, major.minor.patch (e.g., 2.1.4), where majors are backwards breaking, minors signify new functionality, and patches are for bug fixes. Occasionally, new major versions require lead time before 3rd-party packages are updated. In those instances, you'll be better off with the latest release of the previous major version. (e.g., If 4.0.0 were just released, you would be better off with the latest 3.*.* to avoid dependency compatibility issues)
+
+**Io.js Versioning:**
+
+Io.js follows a strict [semver](http://semver.org) versioning scheme.
+
+
+**Node.js Versioning:**
+
+Since semver explicitly defines no rules for 0.*.* releases, node.js versioning is technically semver compatible. It's unclear whether node.js will switch to strict semver after the 1.0.0 release. For 0.*.* releases, node.js follows an even/odd versioning scheme; Odd minor numbers (e.g., 0.9, 0.11) are used for unstable branch development, while even minor numbers (e.g., 0.10, 0.12) are used for stable branch development. Stable branch patch versions are backwards compatible, while unstable patch versions are often breaking. Stable branch versions are always recommended for production use.
 
 ### Recommended Installation Path:
 
