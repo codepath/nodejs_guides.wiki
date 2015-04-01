@@ -16,11 +16,11 @@ Typically you'll use latest node.js stable. However, at this moment in time, io.
 
 **A Note on Semver:**
 
-Semver versioning uses a 3 number hierarchy, major.minor.patch (e.g., 2.1.4), where majors are backwards breaking, minors signify new functionality, and patches are for bug fixes. Occasionally, new major versions require lead time before 3rd-party packages are updated. In those instances, you'll be better off with the latest release of the previous major version. (e.g., If 4.0.0 were just released, you would be better off with the latest 3.*.* to avoid dependency compatibility issues)
+[Semver](http://semver.org) versioning uses a 3 number hierarchy, major.minor.patch (e.g., 2.1.4), where majors are backwards breaking, minors signify new functionality, and patches are for bug fixes. Occasionally, new major versions require lead time before 3rd-party packages are updated. In those instances, you'll be better off with the latest release of the previous major version. (e.g., If 4.0.0 were just released, you would be better off with the latest 3.*.* to avoid dependency compatibility issues)
 
 **Io.js Versioning:**
 
-Io.js follows a strict [semver](http://semver.org) versioning scheme.
+Io.js follows a strict semver versioning scheme.
 
 
 **Node.js Versioning:**
