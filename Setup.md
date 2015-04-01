@@ -16,7 +16,7 @@ Typically you'll use latest node.js stable. However, at this moment in time, io.
 
 **A Note on Semver:**
 
-[Semver](http://semver.org) versioning uses a 3 number hierarchy, major.minor.patch (e.g., 2.1.4), where majors are backwards breaking, minors signify new functionality, and patches are for bug fixes. Occasionally, new major versions require lead time before 3rd-party packages are updated. In those instances, you'll be better off with the latest release of the previous major version. (e.g., If 4.0.0 were just released, you would be better off with the latest 3.*.* to avoid dependency compatibility issues)
+[Semver](http://semver.org) versioning uses a 3 number hierarchy, major.minor.patch (e.g., 2.1.4), where majors are backwards breaking, minors signify new functionality, and patches are for bug fixes. Occasionally, new major versions require lead time before 3rd-party packages are updated. In those instances, you'll be better off with the latest release of the previous major version. (e.g., If 4.0.0 were just released, you would be better off with the latest 3.\*.\* to avoid dependency compatibility issues)
 
 **Io.js Versioning:**
 
@@ -25,7 +25,7 @@ Io.js follows a strict semver versioning scheme.
 
 **Node.js Versioning:**
 
-Since semver explicitly defines no rules for 0.*.* releases, node.js versioning is technically semver compatible. It's unclear whether node.js will switch to strict semver after the 1.0.0 release. For 0.*.* releases, node.js follows an even/odd versioning scheme; Odd minor numbers (e.g., 0.9, 0.11) are used for unstable branch development, while even minor numbers (e.g., 0.10, 0.12) are used for stable branch development. Stable branch patch versions are backwards compatible, while unstable patch versions are often breaking. Stable branch versions are always recommended for production use.
+Since semver explicitly defines no rules for 0.\*.\* releases, node.js versioning is technically semver compatible. It's unclear whether node.js will switch to strict semver after the 1.0.0 release. For 0.\*.\* releases, node.js follows an even/odd versioning scheme; Odd minor numbers (e.g., 0.9, 0.11) are used for unstable branch development, while even minor numbers (e.g., 0.10, 0.12) are used for stable branch development. Stable branch patch versions are backwards compatible, while unstable patch versions are often breaking. Stable branch versions are always recommended for production use.
 
 ### Recommended Installation Path:
 
@@ -56,9 +56,9 @@ echo 'export PATH=`npm config get prefix`/bin:$PATH' >> ~/.bash_profile && sourc
 echo 'export PATH=`npm config get prefix`/bin:$PATH' >> ~/.bashrc && source ~/.bashrc
 ```
 
-## Install the Babel ESNext Transpilar
+## Install the Babel ESNext Transpiler
 
-The new JavaScript language features in [ESNext](https://babeljs.io/docs/learn-es6/) will eventually make it into V8, on which node.js and io.js run. Rather than waiting for V8 to support ESNext, we'll use [Babel](https://babeljs.io/docs/using-babel/) to [transpile](http://en.wikipedia.org/wiki/Source-to-source_compiler) ESNext code into a version JavaScript currently supported by node.js and io.js.
+The new JavaScript language features in [ESNext](https://babeljs.io/docs/learn-es6/) will eventually make it into V8, on which node.js and io.js run. Rather than wait for V8 to support ESNext, we'll use [Babel](https://babeljs.io/docs/using-babel/) to [transpile](http://en.wikipedia.org/wiki/Source-to-source_compiler) ESNext code into a JavaScript version currently supported by node.js and io.js.
 
 ```
 npm install -g babel                                                # Install Babel
@@ -102,6 +102,8 @@ For ESLint configuration, we'll expect a .eslintrc file to exist at the root of 
 ## Install an Editor
 
 ### Recommended: Sublime Text
+
+Sublime Text setup steps:
 
 1. [Sublime Text 3](http://www.sublimetext.com)
 1. [Sublime Package Control](https://packagecontrol.io/installation)
