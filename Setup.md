@@ -61,10 +61,10 @@ echo 'export PATH=`npm config get prefix`/bin:$PATH' >> ~/.bashrc && source ~/.b
 The new JavaScript language features in [ESNext](https://babeljs.io/docs/learn-es6/) will eventually make it into V8, on which node.js and io.js run. Rather than wait for V8 to support ESNext, we'll use [Babel](https://babeljs.io/docs/using-babel/) to [transpile](http://en.wikipedia.org/wiki/Source-to-source_compiler) ESNext code into a JavaScript version currently supported by node.js and io.js.
 
 ```
-npm install -g babel                                     # Install Babel
-bodealias="alias bode='babel-node --experimental'"       # Alias babel-node to bode
-echo $bodealias >> ~/.bash_profile                       # Persist alias
-bode -e 'console.log(`hello`)'                           # Use ESNext today
+npm install -g babel                                 # Install Babel
+bodealias="alias bode='babel-node --experimental'"   # Alias babel-node to bode
+echo $bodealias >> ~/.bash_profile                   # Persist alias
+bode -e 'console.log(`hello`)'                       # Use ESNext today
 ```
 
 ## Install ESLint
