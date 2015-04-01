@@ -32,7 +32,7 @@ Since semver explicitly defines no rules for 0.\*.\* releases, node.js versionin
 [NVM](https://github.com/creationix/nvm) supports nearly every version of node.js and io.js, and enables both quick transitions between versions and switching on a session basis.
 
 ```
-nvm install iojs          #Install latest io.js
+nvm install iojs          # Install latest io.js
 nvm alias default iojs    # Set io.js to load on every session
 ```
 
@@ -45,7 +45,7 @@ nvm alias default iojs    # Set io.js to load on every session
 ## Verify Install
 
 ```
-npm install -g npm@latest    # Just for verification
+npm install -g npm@latest    # Ensure latest npm is installed
 
 # If that fails, execute the following commands:
 mkdir ~/.npmprefix && npm config set prefix ~/.npmprefix
