@@ -1,6 +1,6 @@
 ## Overview
 
-This document is a quick guide to preparing for mode.js Development.
+This document is a quick guide to preparing for node.js Development.
 
 ## Documentation
 
