@@ -63,7 +63,7 @@ The new JavaScript language features in [ESNext](https://babeljs.io/docs/learn-e
 
 ```bash
 npm install -g babel                                 # Install Babel
-bodealias="alias bode='babel-node --experimental'"   # Alias babel-node to bode
+bodealias="alias bode='babel-node --stage 1'"        # Alias babel-node to bode
 echo $bodealias >> ~/.bash_profile                   # Persist alias
 bode -e 'console.log(`hello`)'                       # Use ESNext today
 ```
