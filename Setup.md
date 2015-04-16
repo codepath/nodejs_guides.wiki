@@ -106,6 +106,13 @@ For ESLint configuration, we'll expect a .eslintrc file to exist at the root of 
 }
 ```
 
+## Install the nodemon daemon
+
+We'll frequently use  `nodemon` to create a server daemon to watch our project files and auto-restart on changes and crashes.
+
+1. Install nodemon: `npm install -g nodemon`
+1. Use nodemon to start your server: `nodemon --exec babel-node -- index.js --foo=bar`
+
 ## Install an Editor
 
 ### Recommended: Sublime Text
