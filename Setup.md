@@ -107,7 +107,7 @@ For ESLint configuration, we'll expect a .eslintrc file to exist at the root of 
 
 Sublime Text setup steps:
 
-1. [Sublime Text 3](http://www.sublimetext.com)
+1. [Sublime Text 3](http://www.sublimetext.com/3)
 1. [Sublime Package Control](https://packagecontrol.io/installation)
 1. [SublimeLinter](https://github.com/SublimeLinter/SublimeLinter3)
 1. [SublimeLinter-contrib-eslint](https://github.com/roadhump/SublimeLinter-eslint)
