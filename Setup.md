@@ -78,7 +78,7 @@ npm install -g eslint
 
 Typically, we won't run eslint directly. Instead, we will will depend on IDE or text editor integration. 
 
-For ESLint configuration, we'll expect a .eslintrc file to exist at the root of our project (`SublimeLinter-eslint` will also pick it up from `~/.eslintrc`). We recommended the following [.eslintrc](../blob/master/.eslintrc): 
+For ESLint configuration, we'll expect a .eslintrc file to exist at the root of our project (`SublimeLinter-eslint` will also pick it up from `~/.eslintrc`). We recommended the following [.eslintrc](https://github.com/codepath/nodejs_guides/blob/master/.eslintrc): 
 
 ```json
 {
@@ -88,6 +88,7 @@ For ESLint configuration, we'll expect a .eslintrc file to exist at the root of 
   },
   "parser": "babel-eslint",
   "rules": {
+    "curly": [2, "multi-line"],
     "no-throw-literal": 1,
     "strict": "never",
     "semi": [2, "never"],
@@ -96,7 +97,11 @@ For ESLint configuration, we'll expect a .eslintrc file to exist at the root of 
     "eol-last": 1,
     "no-new-require": 1,
     "no-sync": 1,
-    "no-mixed-requires": [1, false]
+    "no-mixed-requires": [1, false],
+    "comma-dangle": 0,
+    "new-cap": [2, {
+      "capIsNewExceptions": ["Schema"]
+    }]
   }
 }
 ```
