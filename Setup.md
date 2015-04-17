@@ -32,6 +32,8 @@ Since semver explicitly defines no rules for 0.\*.\* releases, node.js versionin
 [NVM](https://github.com/creationix/nvm) supports nearly every version of node.js and io.js, and enables both quick transitions between versions and switching on a session basis.
 
 ```bash
+# Install nvm
+curl https://raw.githubusercontent.com/creationix/nvm/v0.24.1/install.sh | bash
 nvm install iojs          # Install latest io.js
 nvm alias default iojs    # Set io.js to load on every session
 ```
@@ -42,18 +44,24 @@ nvm alias default iojs    # Set io.js to load on every session
 
 [Latest io.js](https://iojs.org/en/index.html)
 
-## Verify Install
+## Verify npm Install
+
+*Note:* Throughout this setup we'll be using `-g` to install packages. For an explanation, see [global vs installed packages](http://blog.nodejs.org/2011/03/23/npm-1-0-global-vs-local-installation). (*Summary:* `-g` packages can be used in your shell, local packages can be `require`d)
 
 ```bash
-npm install -g npm@latest    # Ensure latest npm is installed
+# npm is updated more frequently than node
+# So, let's install the latest npm
+npm install -g npm@latest    
 
-# If that fails, execute the following commands:
+# If the above fails for permission reasons,
+# Let's move the npm install path to a custom directory
 mkdir ~/.npmprefix && npm config set prefix ~/.npmprefix
-npmpath='export PATH=`npm config get prefix`/bin:$PATH'
 
-# For OSX
+# Now persist that custom npm install directory
+npmpath='export PATH=`npm config get prefix`/bin:$PATH'
+# OSX
 echo $npmpath >> ~/.bash_profile && source ~/.bash_profile
-# For Linux
+# Linux
 echo $npmpath >> ~/.bashrc && source ~/.bashrc
 ```
 
@@ -63,7 +71,8 @@ The new JavaScript language features in [ESNext](https://babeljs.io/docs/learn-e
 
 ```bash
 npm install -g babel                                 # Install Babel
-bodealias="alias bode='babel-node --stage 1'"        # Alias babel-node to bode
+# Alias babel-node to bode with strict and experimental turned on
+bodealias="alias bode='babel-node --optional strict --stage 1 -- '"
 echo $bodealias >> ~/.bash_profile                   # Persist alias
 bode -e 'console.log(`hello`)'                       # Use ESNext today
 ```
@@ -78,7 +87,7 @@ npm install -g eslint
 
 Typically, we won't run eslint directly. Instead, we will will depend on IDE or text editor integration. 
 
-For ESLint configuration, we'll expect a .eslintrc file to exist at the root of our project (`SublimeLinter-eslint` will also pick it up from `~/.eslintrc`). We recommended the following [.eslintrc](https://github.com/codepath/nodejs_guides/blob/master/.eslintrc): 
+For ESLint configuration, we'll expect a .eslintrc file to exist at the root of our project (`SublimeLinter-contrib-eslint` will also pick it up from `~/.eslintrc`). We recommended the following [.eslintrc](https://github.com/codepath/nodejs_guides/blob/master/.eslintrc): 
 
 ```json
 {
@@ -134,6 +143,7 @@ Sublime Text setup steps:
 1. [babel-eslint](https://github.com/babel/babel-eslint)
 
     ```bash
+    # You likely have eslint & babel installed from before
     npm install -g eslint babel babel-eslint
     ```
 1. [Sublime Babel](https://github.com/babel/babel-sublime)
@@ -143,3 +153,7 @@ Sublime Text setup steps:
 * [Jetbrains WebStorm](https://www.jetbrains.com/webstorm/) ($50 after trial) ([Features](https://www.jetbrains.com/webstorm/features/#nodejs), [Configuration](https://www.jetbrains.com/idea/help/running-and-debugging-node-js.html))
 * [Jetbrains IntelliJ](https://www.jetbrains.com/idea) ($199 after trial) ([Features](https://www.jetbrains.com/idea/features/nodejs.html), [Configuration](https://www.jetbrains.com/idea/help/running-and-debugging-node-js.html))
 * [Nodeclipse](http://www.nodeclipse.org) (Free)
+
+### Text Editor Alternatives
+
+* [Atom](https://atom.io) (Free) - Github's Hackable Editor
