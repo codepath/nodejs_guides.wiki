@@ -76,7 +76,6 @@ Read about our [mission to change the way engineers learn new technologies](http
 * Blogs:
 	* [Perfection Kills](http://perfectionkills.com) by Kangax (Advanced)
 	
-
 ## Credits
 
 Add your name to the list if you've made a contribution.
