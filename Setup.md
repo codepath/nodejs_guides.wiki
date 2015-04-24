@@ -134,7 +134,7 @@ We'll frequently use  `nodemon` to create a server daemon to watch our project f
 1. Use nodemon to start your server:
 
   ```bash
-  nodemon --exec babel-node -- -- index.js --foo=bar`
+  nodemon --exec babel-node -- -- index.js --foo=bar
   ```
 
   *Note:* The first `--` is to separate `nodemon` arguments from `babel-node` arguments. The second is to separate `babel-node` arguments from `node` arguments.
