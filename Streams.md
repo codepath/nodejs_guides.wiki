@@ -1,4 +1,4 @@
-# Stream
+# Streams
 
 **A Node.js Stream, like an Array, is a series of values only over time instead of memory.**
 
