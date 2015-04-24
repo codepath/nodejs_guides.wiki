@@ -55,7 +55,7 @@ npm install -g npm@latest
 
 # If that fails for permission reasons, you have 2 options:
 # Option 1: chown the install directory
-sudo chown -R $USER /usr/local
+sudo chown -R $(whoami) /usr/local
 
 # Option 2, Step 1: Set the npm install path to a custom directory
 mkdir ~/.npmprefix && npm config set prefix ~/.npmprefix
