@@ -53,17 +53,23 @@ nvm alias default iojs    # Set io.js to load on every session
 # So, let's install the latest npm
 npm install -g npm@latest    
 
-# If the above fails for permission reasons,
-# Let's move the npm install path to a custom directory
+# If that fails for permission reasons, you have 2 options:
+# Option 1: chown the install directory
+sudo chown -R $USER /usr/local
+
+# Option 2, Step 1: Set the npm install path to a custom directory
 mkdir ~/.npmprefix && npm config set prefix ~/.npmprefix
 
-# Now persist that custom npm install directory
+# Option 2, Step 2a: Persist the custom npm install directory
 npmpath='export PATH=`npm config get prefix`/bin:$PATH'
+
+# Option 2, Step 2b: 
 # OSX
 echo $npmpath >> ~/.bash_profile && source ~/.bash_profile
 # Linux
 echo $npmpath >> ~/.bashrc && source ~/.bashrc
 ```
+See here [`sudo`](https://docs.npmjs.com/getting-started/fixing-npm-permissions) on using with npm.
 
 ## Install the Babel ESNext Transpiler
 
