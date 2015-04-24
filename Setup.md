@@ -80,7 +80,8 @@ npm install -g babel                                 # Install Babel
 # Alias babel-node to bode with strict and experimental turned on
 bodealias="alias bode='babel-node --optional strict --stage 1 -- '"
 echo $bodealias >> ~/.bash_profile                   # Persist alias
-bode -e 'console.log(`hello`)'                       # Use ESNext today
+bode                                                 # Use ESNext today
+>
 ```
 
 ## Install ESLint
@@ -133,7 +134,17 @@ We'll frequently use  `nodemon` to create a server daemon to watch our project f
 1. Use nodemon to start your server:
 
   ```bash
-  nodemon --exec babel-node -- index.js --foo=bar`
+  nodemon --exec babel-node -- -- index.js --foo=bar`
+  ```
+
+  *Note:* The first `--` is to separate `nodemon` arguments from `babel-node` arguments. The second is to separate `babel-node` arguments from `node` arguments.
+
+1. Create bodemon alias:
+
+  ```
+  bodemonalias="alias bodemon='nodemon --exec babel-node -- --optional strict --stage 1 -- '"
+  echo $bodemonalias >> ~/.bash_profile                # Persist alias
+  bodemon somefile.js
   ```
 
 ## Install an Editor
