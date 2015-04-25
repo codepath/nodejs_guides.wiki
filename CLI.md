@@ -1,4 +1,4 @@
-A command-line-interfaces (CLIs) is an interface to a process that uses arguments passed on the command line and occasionally stdin as input, and stdout and stderr as output. The most common examples would be `ls` in bash and `dir` in windows.
+A command-line-interface (CLI) is an interface to a process that uses arguments passed on the command line and occasionally stdin as input, and stdout and stderr as output. The most common examples would be `ls` in bash and `dir` in windows.
 
 ## Arguments
 
