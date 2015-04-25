@@ -4,7 +4,7 @@ A command-line-interfaces (CLIs) is an interface to a process that uses argument
 
 ## Arguments
 
-In node, arguments passed to the process are accessible at [process.argv](https://nodejs.org/docs/latest/api/process.html#process_process_argv_:
+In node, arguments passed to the process are accessible at [process.argv](https://nodejs.org/docs/latest/api/process.html#process_process_argv_):
 
 ```node
 // print process.argv
