@@ -1,65 +1,98 @@
 ##Overview
-A **module** is a piece of a program that exports any number of distinct functions, which can be invoked wherever the module is required in the codebase. A **package**, at least in terms of Node.js, is a collection of modules that can be published and installed as a dependency in other programs, most often via [npm](www.npmjs.org).
+In node.js, a **module** is a file that exports a value (e.g., object, string, function, etc...) and can be required by other modules at runtime via the `require(modulePath)` function.
 
-Here's a bare-bones module called `greet.js`:
+In node.js, a **package**, is a special case of module that when installed resides in the `node_modules` directory. Packages are different from modules in that they must have a `package.json` and can declare dependendencies, which npm will auto-install and resolve according to the versions specified in their `package.json`. Packages are required by name, `require('bluebird')`, and can be [published]([npm](www.npmjs.org)) for others to install.
+
+## Module Declaration
+### Export a single value:
+When exporting a single value, your `module.exports` assignment should be at the top of your file just below the `require`s.
+
 ```node
-module.exports = {
-  greet: function(name) {
-    console.log('Hello, %s!', name);
-  };
-};
+// greet.js
+module.exports = function greet(name) {
+  console.log(`Hello, ${name}!`)
+}
 ```
-This module exports a function(`greet`) that takes a name as an argument when it is invoked.
 
-**Note**: Some people use the shorthand alias `exports` in place of `module.exports`, but to avoid potentially overwriting `module.exports`  it's best to stick with the full name.
-
-Next, we require the module in a separate file and put it to use:
 ```node
-var greet = require('./greet.js').greet;
-
-greet('Peter');
+// index.js
+let greet = require('./greet')
+greet('World') // Outputs: "Hello, World!"
 ```
-Because I know I only want to use a single method from the `greet` module (if there were more than one being exported), I ended the first line with `.greet`. This assigns my `greet` variable to that particular method instead of the entire object. 
 
-###Require
-`require` follows a specific [resolution pattern](https://nodejs.org/api/modules.html) depending on how it is invoked: 
+### Export a set of values:
+When exporting an object or set of values, the `module.exports` should be **the very last statement in the file**.
 
-#####Core Modules
-If the module name matches any of Node's core modules—`path`, for example—it loads it from its `lib/` directory.
 ```node
-var path = require('path');
+// greet.js
+function greet(name) {
+  console.log(`Hello, ${name}!`)
+}
+function goodbye(name) {
+  console.log(`Goodbye, ${name}!`)
+}
+module.exports = {greet, goodbye}
 ```
-#####File Modules
-If the module name is preceeded by `./` (or other variations), the file is loaded based on that path.
+
 ```node
-var path = require('./path');
+// index.js
+let {greet, goodbye} = require('./greet')
+greet('World') // Outputs: "Hello, World!"
+goodbye('World') // Outputs: "Goodbye, World!"
 ```
-So even though `path` is a core module, here `require` would look for a file in the working directory called `path.js`, `path.json`, or `path.node`, in that order, and load whatever is exported from there.
 
-**Note**: Of course this usage would force the core `path` module to be referenced by a different name, which is not good practice, so this is purely for example purposes.
+**Note**: While use of the `exports` shorthand alias in place of `module.exports` is supported, it is discouraged due to issues that arise with circular dependencies.
 
-#####Installed Modules
-Finally, if the module name doesn't match a core module and isn't preceeded by `./`, Node checks if it is installed in the `node_modules` directory.
+## Require
+Depending on the the argument, `require` follows 1 of 3 [resolution patterns](https://nodejs.org/api/modules.html):
 
-###node_modules
-When developing a project using Node, you'll likely want to take advantage of the myriad third-party modules available in the [npm registry](http://npmjs.org). Installing one individually from the command line looks like:
+### 1. Core Modules
+When the module name matches the name of a node.js core modules (e.g., `path`, `fs`, `http`) the core module will be returned:
+
+```node
+let path = require('path')
 ```
+
+### 2. File Modules
+If the module contains a relative or absolute file path (i.e., by containing `./` or `../`), the file is loaded based on that path. (See the export example above)
+
+```node
+let path = require('./path')
+```
+In this case, even though `path` is a core module, the module at `./path.js`, `path.json`, or `path.node` (in that order) is loaded instead.
+
+*Note*: Don't name modules or packages names that conflict with core. For packages, they will be unrequirable, and for modules, they will cause confusion.
+
+### 3. Packages
+Lastly, if it's not a core module and contains no file delimiters, `require` will check for corresponding packages installed in the `node_modules` directory.
+
+*Note:* 3rd party packages are one of node.js' greatest strengths. Checkout the [npm registry](http://npmjs.org) for a searchable list.
+
+## Packages
+#### Installation
+To install the latest version of a package from the npm registry (e.g., [`fs-extra`](http://npmjs.org/package/fs-extra)):
+
+```bash
 npm install fs-extra
 ```
-This defaults to the latest version of [fs-extra](http://npmjs.org/package/fs-extra), but if I knew I wanted a specific version I could've written:
-```
-npm install fs-extra@<version>
-```
-Each dependency that is added to a project is downloaded and saved in a `node_modules` directory created once `npm install` is initally executed. `npm install` not only installs the specified package to the root `node_modules`, but also includes all of that package's dependencies in its own `node_modules`, and so on.
 
-####A note on global vs. local packages
-npm provides the option to install packages in a global directory with the `-g` flag, which can cause some people to wonder where to install a given package. On the one hand, if the package in question has command line functionality that can be used independently of a given project, such as [mocha](http://npmjs.org/package/mocha) or [express](http://npmjs.org/package/express), install it globally. On the other hand, if a module is required in your project, it needs to be installed locally (as above), even if it's already installed globally. [More information](http://blog.nodejs.org/2011/03/23/npm-1-0-global-vs-local-installation).
+Or, for a specific version:
 
-###package.json
-Running `npm init` inside a project directory creates the `package.json` file with some default metadata (if you hit return at each prompt):
+```bash
+npm install fs-extra@0.18.2
+```
+
+`npm install` will download and save the package in `node_modules`, and proceed to recursively install all the dependencies listed in the package's `package.json`'s `dependencies` list.
+
+### global vs local packages
+Packages can be installed "globally" with the `-g` flag. This can cause confusion, because **global packages are not globally requirable**. In node.js, a "global" package is a package that exposes a shell executable API (e.g., `babel-node`). If you need to `require` a package, **you must install it locally**.
+
+### package.json
+Run `npm init` inside the project directory to create a `package.json` file, using the defaults results in the following:
+
 ```
 {
-  "name": "modules-and-packages",
+  "name": "foo",
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
@@ -70,70 +103,79 @@ Running `npm init` inside a project directory creates the `package.json` file wi
   "license": "ISC"
 }
 ```
-`name` and `version` are the most important properties here, because they are what is stored by npm when the module is published.
+Typically, `"name"` and `"version"` are the most important properties followed by `"main"`, `"scripts"` and `"dependencies"` (explained below). `"name"` is the name given to npm to install a package, and `"version"` is the version this install corresponds to.
 
-**Note**: Although `1.0.0` is the default version, it really should be updated to `0.0.1` to adhere to semver guidelines, as explained below.
+**Note**: Typically, a starting version of `0.0.1` is more appropriate than `1.0.0` since your new package is probably not production ready.
 
-`description`, `author`, and `license` are self-explanatory, but `main` and `scripts` are worth some explanation.
+#### `"main"`
+The package entry point when `require`d. (e.g., `require('fs-extra')` loads `node_modules/fs-extra/lib/index`). If `"main"` is empty, `"index.js"` will be used.
 
-#####main
-This is the name of the file that is initally read when a module is `require`d by another—its entry point. So when I `require('fs-extra')`, Node finds the corresponding directory in `node_modules`, reads its `package.json` to find that `main` is `./lib/index`. The `main` property can be removed entirely if `index.js` exists at the root level of the module and is the desired entry point.
+#### `"scripts"`
+Used for CLI convenience commands, most commonly `npm test` and `npm start`. Additional keys can be added to `"scripts"` and run via `npm run <script name>`:
 
-#####scripts
-The `scripts` object is for specifying any convenience commands to be used at the command line. As it is in the example, if we run `npm test`, it would echo the message above. If we know we're going to use a certain package for testing, like mocha, we can change the value of `test` to `mocha`.
-
-`test` is one of two special script commands, the other being `start`. If we updated `scripts` to look like this:
 ```
 "scripts": {
+  "start": "node index.js",
   "test": "mocha",
-  "start": "node index.js"
+  "hello": "echo 'hello'"
 }
 ```
-Now we can run `npm start` to execute whatever is inside `index.js`, instead of typing `node index.js` ourselves.
 
-Any number of other scripts can be added, but it's important to note anything besides `test` and `start` must be executed with `npm run <script>`.
+In this case, `npm run hello` would run `echo 'hello'`.
 
-####package.json dependencies
-The above syntax for installing `fs-extra` adds it to `node_modules` and allows us to use it in our code, but in order for the project to be effectively shared with others, we need to `--save` it in `package.json`:
-```
+#### `"dependencies"`
+Since `node_modules` is ignored when publishing a package and is not typically checked-in, dependencies must be specified in the `"dependencies"` key. For convenience, use `npm install --save <package name>` to save the name and version in `package.json`:
+
+```bash
 npm install --save fs-extra
 ```
 Now `package.json` includes:
-```
+
+```bash
 "dependencies": {
   "fs-extra": "^0.18.2"
 }
 ```
-If we want to include a module we know will only be used in a development environment we can run:
-```
+
+#### `"devDependencies"`
+Use `"devDependencies"` for specifying dependencies that are only needed when running tests or builds. For convenience, use `npm install --save-dev <package name>` to save the name and version in `package.json`:
+
+```bash
 npm install --save-dev mocha
 ```
-And `package.json` distinguishes it like so:
-```
+Now `package.json` includes:
+
+```bash
 "devDependencies": {
   "mocha": "^2.2.4"
 }
 ```
-Having this data saved in `package.json` is how `npm install` is able to install all of the correct dependencies for each package.
 
-Conversely, if it turns out we don't need a certain module and want to remove it from `package.json` and `node_modules`, run:
-```
-npm uninstall --save fs-extra
-```
-####Semver in package.json
-Notice that the `package.json` dependencies include a three-number hierarchical version number, following the [semver](http://semver.org/) guidelines. `package.json` allows for a number of specifications when it comes to which versions to include, with increasing paranoia:
+*Note:* Unlike `"dependencies"`, **`"devDependencies"` are only installed when `npm install` is run from the package's root directory**. In other words, a dependency's `"devDependencies"` is never installed.
 
-#####Asterisk (`*`)
-Replacing the version number with `"*"` (or `"latest"`) tells npm to install whatever the latest version is, regardless of potential incompatibility. 
+### Semver (Package Versioning)
+In `package.json` `"dependencies"` include a three-number hierarchical version number spec called [semver](http://semver.org/). ([npm's semver documentation](https://docs.npmjs.com/misc/semver))
 
-#####Caret (`^`)
-The examples shown include a preceeding caret, which is added by default when modules are installed individually. This allows the given module to be updated to any new version with a matching MAJOR value. For example, `fs-extra` can be freely updated until the latest version becomes `1.0`, which denotes breaking changes.
+#### Hierarchy
 
-#####Tilde (`~`)
-The tilde is similar to the caret, but only allows updates at the PATCH level. If the version number for `mocha` were written as `~2.2.4`, any version beginning with `2.3` would be ignored.
+The semver hierarchy is as follows, `major.minor.patch`:
 
-#####Nothing
-Saving a version number with no other characters locks the module at that specific version so no updates are included, even at the patch level. This occurs when installing with the `<name>@<version>` syntax above.
+- **Major:** Breaking changes.
+- **Minor:** New features, functionality or APIs.
+- **Patch:** Bug fixes.
+
+The best approach to versioning is to "trust but verify". When we trust publishers, the major version is usually all that matters. npm follows this rule by using the `^` range (see "Ranges" below) by default.
+
+#### Ranges
+
+##### Asterisk: `*`
+`"*"` is synonymous with `"latest"`. npm will install whatever the latest version is regardless of potential incompatibility. `*` can also be used for minor and patch versions: `"1.3.*"` or `"1.*.*"`.
+
+##### Caret: `^`
+`^` is the default. npm will install the latest version with a **matching major** value. For example, `"mocha": "^2.2.4"` will allow mocha to be updated up unto `3.0.0`, which denotes breaking changes.
+
+##### Tilde: `~`
+`~` is similar to `^`, but for the **latest minor** version. For example, `"mocha": "~2.2.4"` will allow mocha to be updated up unto `2.3.0`.
 
 
-For more information on `package.json`, see [here](https://docs.npmjs.com/files/package.json).
+For more information the [`npm`](https://docs.npmjs.com) and [`package.json`](https://docs.npmjs.com/files/package.json) documentation.
