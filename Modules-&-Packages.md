@@ -90,7 +90,7 @@ Packages can be installed "globally" with the `-g` flag. This can cause confusio
 ### package.json
 Run `npm init` inside the project directory to create a `package.json` file, using the defaults results in the following:
 
-```
+```javascript
 {
   "name": "foo",
   "version": "1.0.0",
@@ -113,7 +113,7 @@ The package entry point when `require`d. (e.g., `require('fs-extra')` loads `nod
 #### `"scripts"`
 Used for CLI convenience commands, most commonly `npm test` and `npm start`. Additional keys can be added to `"scripts"` and run via `npm run <script name>`:
 
-```
+```javascript
 "scripts": {
   "start": "node index.js",
   "test": "mocha",
