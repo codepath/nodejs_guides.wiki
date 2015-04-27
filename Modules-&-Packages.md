@@ -1,7 +1,7 @@
 ##Overview
 In node.js, a **module** is a file that exports a value (e.g., object, string, function, etc...) and can be required by other modules at runtime via the `require(modulePath)` function.
 
-In node.js, a **package**, is a special case of module that when installed resides in the `node_modules` directory. Packages are different from modules in that they must have a `package.json` and can declare dependendencies, which npm will auto-install and resolve according to the versions specified in their `package.json`. Packages are required by name (e.g., `require('bluebird')`), and can be [published]([npm](www.npmjs.org)) for others to install.
+In node.js, a **package**, is a special case of module that when installed resides in the `node_modules` directory. Packages are different from modules in that they must have a `package.json` and can declare dependendencies, which npm will auto-install and resolve according to the versions specified in their `package.json`. Packages are required by name (e.g., `require('bluebird')`), and can be [published](http://www.npmjs.org) for others to install.
 
 ## Module Declaration
 ### Export a single value:
