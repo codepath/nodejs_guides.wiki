@@ -21,3 +21,16 @@ The most important thing is to **save people as much time as possible**. Include
 ## Missing Topics
 
 Check the [issues](https://github.com/codepath/nodejs_guides/issues) for this repository to see what types of contributions would be most impactful. In particular, I will [maintain an issue](https://github.com/codepath/nodejs_guides/issues/1) that contains the most important missing topics. Also look for items in the cliffnotes with the **Needs Attention** mark which indicates the guide needs some love.
+
+## Code Samples & Package Recommendations
+
+There're 3 guidelines when providing code samples or alternative package recommendations: 
+
+1. In general, all code samples should follow the base recommendations for the class. Bas recommendations are chosen on the basis of 1 of 2 conditions:
+
+  - >80% adoption within the community (e.g., `express`, `passport`)
+  - Language features that will eventually be idiomatic (e.g., `Promise` & `async/await`)
+
+1. Alternatives to the above should only be mentioned in name and link and only when pertinent. (e.g., The Rendering Guide links to rendering engine alternatives)
+
+1. Utility libraries are libraries chosen consistently for the purpose of continuity to complete projects. They are not necessarily heavily adopted, but for the purpose of avoiding information overload, it is best to not ever provide links to alternatives except in a guide discussing the topic directly (e.g., `bluebird`, `bcrypt`, `mongoose`, `ejs`, etc...). Instead, provide a link to the relevant guide discussing alternatives, or to the Recommended Packages Guide.
