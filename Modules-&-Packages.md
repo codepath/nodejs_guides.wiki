@@ -44,7 +44,7 @@ goodbye('World') // Outputs: "Goodbye, World!"
 **Note**: While use of the `exports` shorthand alias in place of `module.exports` is supported, it is discouraged due to issues that arise with circular dependencies.
 
 ## Require
-Depending on the the argument, `require` follows 1 of 3 [resolution patterns](https://nodejs.org/api/modules.html):
+Depending on the the argument, `require` follows 1 of 3 [resolution patterns](https://nodejs.org/api/modules.html#modules_all_together):
 
 ### 1. Core Modules
 When the module name matches the name of a node.js core modules (e.g., `path`, `fs`, `http`) the core module will be returned:
@@ -64,7 +64,7 @@ In this case, even though `path` is a core module, the module at `./path.js`, `p
 *Note*: Don't name modules or packages names that conflict with core. For packages, they will be unrequirable, and for modules, they will cause confusion.
 
 ### 3. Packages
-Lastly, if it's not a core module and contains no file delimiters, `require` will check for corresponding packages installed in the `node_modules` directory.
+Lastly, if it's not a core module and contains no file delimiters, `require` will check for corresponding packages installed in the [`node_modules` directory](https://nodejs.org/api/modules.html#modules_loading_from_node_modules_folders).
 
 *Note:* 3rd party packages are one of node.js' greatest strengths. Checkout the [npm registry](http://npmjs.org) for a searchable list.
 
