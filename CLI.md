@@ -56,7 +56,7 @@ req.pipe(process.stdout)
 req.read(data => console.log(String(data)))
 ```
 
-Likewise, we'll typically pipe the `process.stdin` stream to some destination:
+Likewise, we'll typically pipe `process.stdin` to a destination stream:
 
 ```node
 process.stdin.pipe(fs.createWriteStream(argv.log))
