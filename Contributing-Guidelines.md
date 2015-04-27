@@ -33,4 +33,4 @@ There're 3 guidelines when providing code samples or alternative package recomme
 
 1. Alternatives to the above should only be mentioned in name and link and only when pertinent. (e.g., The Rendering Guide would link to alternative rendering engines)
 
-1. Utility libraries are libraries chosen consistently for the purpose of continuity to complete projects. They are not necessarily heavily adopted, but for the purpose of avoiding information overload, it is best to not ever provide links to alternatives except in a guide discussing the topic directly (e.g., `bluebird`, `bcrypt`, `mongoose`, `ejs`, etc...). Instead, provide a link to the relevant guide discussing alternatives, or to the Recommended Packages Guide.
+1. Utility libraries are libraries chosen consistently for the purpose of continuity to complete projects. (e.g., `bluebird`, `bcrypt`, `mongoose`, `ejs`, etc...) They are not necessarily heavily adopted, but help limit information overload. It is best to not provide alternatives. Instead, provide a link to a relevant guide where alternatives are discussed, or to the Recommended Packages Guide.
