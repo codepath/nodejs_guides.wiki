@@ -172,10 +172,10 @@ The best approach to versioning is to "trust but verify". When we trust publishe
 `"*"` is synonymous with `"latest"`. npm will install whatever the latest version is regardless of potential incompatibility. `*` can also be used for minor and patch versions: `"1.3.*"` or `"1.*.*"`.
 
 ##### Caret: `^`
-`^` is the default. npm will install the latest version with a **matching major** value. For example, `"mocha": "^2.2.4"` will allow mocha to be updated up unto `3.0.0`, which denotes breaking changes.
+`^` is the default. npm will install the latest version with a **matching major** value. For example, `"mocha": "^2.2.4"` will allow mocha to be updated up to `3.0.0` non-inclusive, which denotes breaking changes.
 
 ##### Tilde: `~`
-`~` is similar to `^`, but for the **latest minor** version. For example, `"mocha": "~2.2.4"` will allow mocha to be updated up unto `2.3.0`.
+`~` is similar to `^`, but for the **latest minor** version. For example, `"mocha": "~2.2.4"` will allow mocha to be updated up to `2.3.0` non-inclusive.
 
 
 For more information the [`npm`](https://docs.npmjs.com) and [`package.json`](https://docs.npmjs.com/files/package.json) documentation.
