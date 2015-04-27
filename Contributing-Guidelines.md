@@ -26,11 +26,11 @@ Check the [issues](https://github.com/codepath/nodejs_guides/issues) for this re
 
 There're 3 guidelines when providing code samples or alternative package recommendations: 
 
-1. In general, all code samples should follow the base recommendations for the class. Bas recommendations are chosen on the basis of 1 of 2 conditions:
+1. In general, all code samples should follow the base recommendations for the class. Base recommendations fulfill 1 of 2 conditions:
 
   - >80% adoption within the community (e.g., `express`, `passport`)
   - Language features that will eventually be idiomatic (e.g., `Promise` & `async/await`)
 
-1. Alternatives to the above should only be mentioned in name and link and only when pertinent. (e.g., The Rendering Guide links to rendering engine alternatives)
+1. Alternatives to the above should only be mentioned in name and link and only when pertinent. (e.g., The Rendering Guide would link to alternative rendering engines)
 
 1. Utility libraries are libraries chosen consistently for the purpose of continuity to complete projects. They are not necessarily heavily adopted, but for the purpose of avoiding information overload, it is best to not ever provide links to alternatives except in a guide discussing the topic directly (e.g., `bluebird`, `bcrypt`, `mongoose`, `ejs`, etc...). Instead, provide a link to the relevant guide discussing alternatives, or to the Recommended Packages Guide.
