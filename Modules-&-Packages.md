@@ -41,7 +41,7 @@ greet('World') // Outputs: "Hello, World!"
 goodbye('World') // Outputs: "Goodbye, World!"
 ```
 
-**Note**: While use of the `exports` shorthand alias in place of `module.exports` is supported, it is discouraged due to issues that arise with circular dependencies.
+**Note**: While use of the `exports` shorthand alias in place of `module.exports` is supported, it is discouraged due to issues that arise with circular or [cyclic dependencies](https://nodejs.org/api/modules.html#modules_cycles).
 
 ## Require
 Depending on the the argument, `require` follows 1 of 3 [resolution patterns](https://nodejs.org/api/modules.html#modules_all_together):
