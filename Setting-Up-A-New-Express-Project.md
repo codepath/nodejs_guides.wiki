@@ -10,7 +10,7 @@ In one line, you'll create a directory and some dependencies to your **package.j
     
     express myapp
 
-Once you've created the default app you'll need to install all the dependencies. To do this use ``npm install`` to update your project.
+Once you've created the default app you'll need to install all the dependencies. Do this by executing the command ``npm install`` and now you'll see the directory **"node_modules"** generated in your project.
 
 For more on what this generator provides take a look at the [Express app-gen docs][express-gen].
 
@@ -99,7 +99,7 @@ If you've followed the [Setup guide][setup], then launch your app this way:
 
 You should see your app in the browser at http://localhost:3000/
     
-![Image of Hello World]()
+![Image of Hello World](hello-world.png)
 
 Well done!
 
