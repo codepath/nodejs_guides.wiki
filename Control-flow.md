@@ -1,6 +1,6 @@
 # Overview
 
-The defining characteristic of node.js, and a primary reason for its success, is it's asynchronous "non-blocking" [IO (input/output)](http://en.wikipedia.org/wiki/Input/output) APIs. In the case of JavaScript, asynchronous means the value will be processed at a later tick of the event loop:
+The defining characteristic of node.js, and a primary reason for its success, is its asynchronous "non-blocking" [IO (input/output)](http://en.wikipedia.org/wiki/Input/output) APIs. In the case of JavaScript, asynchronous means the value will be processed at a later tick of the event loop:
 
 ```node
 // Note, all of the below ignore errors
@@ -42,7 +42,7 @@ async ()=> {
 }
 ```
 
-`await` pauses the execution of the current stack frame until the asynchronous operation ([`Promise`]()) resolves.
+`await` pauses the execution of the current stack frame until the asynchronous operation (aka [`Promise`](http://guides.codepath.com/nodejs/Control-flow#promises)) resolves.
 ## `async`
 The `async` keyword is used to create an asynchronous function.
 
@@ -56,10 +56,10 @@ In almost every way, `async` functions behave exactly like regular functions. Th
 `async` functions:
 
 - Catch errors thrown within their body
-- Always return a [`Promise`]() that
-  - Resolves to the `return` value
-  - Rejects to caught errors
-- Can use `await`
+- Always return a [`Promise`](http://guides.codepath.com/nodejs/Control-flow#promises) that
+  - Fulfills to the `return` value
+  - Rejects to a thrown error
+- Can use `await` within the shallow function body (not in nested functions)
 
 ```node
 async function add(one, two) {
@@ -72,7 +72,7 @@ promise.then(result => console.log(result)) // 3
 ```
 
 ## `await`
-Use `await` to wait for a [`Promise`]() and its resolution value:
+Use `await` to wait for a [`Promise`](http://guides.codepath.com/nodejs/Control-flow#promises) and its resolution value:
 
 ```node
 async ()=>{
