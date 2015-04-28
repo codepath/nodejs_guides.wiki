@@ -54,7 +54,7 @@ Read about our [mission to change the way engineers learn new technologies](http
 	* [NPM tricks](http://www.devthought.com/2012/02/17/npm-tricks/) (Basic)
 	* [Debugging with Node-Inspector](https://strongloop.com/strongblog/whats-new-nodejs-v0-12-debugging-clusters/) (Basic)
 	* [Strange World of Node.js Design Patterns](http://www.mariocasciaro.me/the-strange-world-of-node-js-design-patterns)
-* [Top 10 Mistakes Node.js Developers Make](https://www.airpair.com/node.js/posts/top-10-mistakes-node-developers-make)
+	* [Top 10 Mistakes Node.js Developers Make](https://www.airpair.com/node.js/posts/top-10-mistakes-node-developers-make)
 
 * Videos:
 	* [Debugging node.js with node-inspector](https://www.youtube.com/watch?v=03qGA-GJXjI) (Basic)
