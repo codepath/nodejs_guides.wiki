@@ -99,7 +99,7 @@ If you've followed the [Setup guide][setup], then launch your app this way:
 
 You should see your app in the browser at http://localhost:3000/
     
-![Image of Hello World](hello-world.png)
+![Image of Hello World](http://i.imgur.com/o8YZYtK.png)
 
 Well done!
 
