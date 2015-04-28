@@ -72,7 +72,7 @@ When you install a library with npm it is installed into the project you’re wo
 
 ## The App.js
 
-You may notice some error handlers and usage of different modules and middleware that was added by the Express project generator. For now, we'll ignore most of these as the topics relevant to them will get covered in other guides. However, the following two items are a light introduction to *routes*:
+You may notice some error handlers and usage of different modules and middleware that was added by the Express project generator. For now, we'll ignore most of this as the topics relevant to them will get covered in other guides. However, the following two items are a light introduction to *routes*:
 
     var routes = require('./routes/index');
     var users = require('./routes/users');
