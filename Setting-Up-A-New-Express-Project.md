@@ -10,7 +10,7 @@ In one line, you'll create a directory and some dependencies to your **package.j
     
     express myapp
 
-Once you've created the default app you'll need to install all the dependencies. To do this use ``npm install`` to get you project updated.
+Once you've created the default app you'll need to install all the dependencies. To do this use ``npm install`` to update your project.
 
 For more on what this generator provides take a look at the [Express app-gen docs][express-gen].
 
