@@ -132,6 +132,9 @@ readFile('README.md')
 	.then(result => {}, err => {})
 ```
 
+
+*Note:* The `Promise` [spec](https://promisesaplus.com) makes guarantees that are encapsulated within the API. Unlink callbacks, you need not worry about things like remembering to pass errors, never calling callbacks more than once or whether a control-flow library is compatible with those expectations. There's even a [test suite to verify Promise spec compliance](https://gist.github.com/domenic/3889970).
+
 ## `.then(onFulfilled, onRejected)`
 
 `promise.then(result=>{}, err=>{})` is the primary promise API.
@@ -365,5 +368,52 @@ async.parallel([
 ```
 
 # Interoperability
+You may not find yourself in all of these scenarios, but they're here for reference.
 
-*Note:* Promises make many of the same guarantees as callbacks, but are self-enforcing. Because of this, you will never need to enforce any components of the [Promises A+ spec](https://promisesaplus.com).
+## Async -> Promise
+
+```node
+promise = async ()=>{
+  // some logic
+}()
+```
+
+## Promise -> Async
+
+```node
+async ()=> {
+  // code the generates a promise
+  return await promise
+}
+```
+## Async -> Callback
+Using `bluebird-nodeify`:
+
+```node
+async function asyncFn() {
+  // some logic
+}
+nodeify(asyncFn(), callback)
+```
+## Callback -> Async
+Using `songbird`:
+
+```node
+async function asyncFn() {
+  return await fs.promise.readFile(...)
+}
+```
+
+## Promise -> Callback
+Using `bluebird-nodeify`:
+
+```node
+nodeify(promise, callback)
+```
+
+## Callback -> Promise
+Using `songbird`:
+
+```node
+promise = fs.promise.readFile(...)
+```
