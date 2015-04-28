@@ -61,3 +61,6 @@ Likewise, we'll typically pipe `process.stdin` to a destination stream:
 ```node
 process.stdin.pipe(fs.createWriteStream(argv.log))
 ```
+
+## Commander
+[Commander](https://github.com/tj/commander.js) is a full-featured and popular node module used for easy parsing of command line arguments. Features include auto generated help, command line prompts, and command parsing. Commander also supports [variadic arguments](https://www.npmjs.com/package/commander#variadic-arguments). This feature allows a variable set of arguments to be passed into a command. [Commander API Documentation](http://tj.github.io/commander.js/) 
