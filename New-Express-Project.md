@@ -12,7 +12,7 @@ In one line, you'll create a directory and some dependencies to your **package.j
 
 Once you've created the default app you'll need to install all the dependencies. To do this use ``npm install`` to get you project updated.
 
-For more on what this generator provides and the options take a look at the [Express app-gen docs][express-gen]. For more on generators, check out this handy [guide][generator-guide].
+For more on what this generator provides take a look at the [Express app-gen docs][express-gen].
 
 **warning:** If the "myapp" folder is not empty/exists, then using the ``express myapp`` command will cause an error. You may get asked if you want to override duplicates. You can say **“yes”** or **“no”** as you see fit.
 
