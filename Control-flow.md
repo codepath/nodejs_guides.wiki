@@ -132,12 +132,11 @@ readFile('README.md')
 	.then(result => {}, err => {})
 ```
 
-
 *Note:* The `Promise` [spec](https://promisesaplus.com) makes guarantees that are encapsulated within the API. Unlink callbacks, you need not worry about things like remembering to pass errors, never calling callbacks more than once or whether a control-flow library is compatible with those expectations. There's even a [test suite to verify Promise spec compliance](https://gist.github.com/domenic/3889970).
 
 ## `.then(onFulfilled, onRejected)`
 
-`promise.then(result=>{}, err=>{})` is the primary promise API.
+`newPromise = promise.then(result=>{}, err=>{})` is the primary promise API.
 
 ```node
 fs.promise.readFile(__filename)
@@ -149,7 +148,7 @@ fs.promise.readFile(__filename)
   })
 ```
 
-How `promise.then()` works:
+It's important to note, `.then` returns a **new** promise based on the following logic:
 
 1. Both `onFulfilled` and `onRejected` are optional
   - If `promise` is fulfilled, call `onFulfilled` with the `result`
@@ -417,3 +416,23 @@ Using `songbird`:
 ```node
 promise = fs.promise.readFile(...)
 ```
+
+## Generators
+You can use `async/await` semantics in node.js today without `babel` by using `yield` and async [Generator Functions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/function*) (available in v0.12) in combination with APIs like [`bluebird.coroutine`](https://github.com/petkaantonov/bluebird/blob/master/API.md#promisecoroutinegeneratorfunction-generatorfunction---function):
+
+```bash
+$ # Turn on generator support
+$ node --harmony --use-strict file-that-uses-generators.js
+```
+
+```node
+let promise = bluebird.coroutine(function *() {
+  let files = yield fs.promise.readdir(__dirname)
+})
+```
+
+# References
+
+- [You're Missing the Point of Promises](https://gist.github.com/domenic/3889970)
+- [Async with promises](http://jakearchibald.com/2014/es7-async-functions/)
+- [Control-flow Performance Comparison](http://spion.github.io/posts/why-i-am-switching-to-promises.html)
