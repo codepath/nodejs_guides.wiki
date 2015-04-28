@@ -30,6 +30,8 @@ console.log(2)
 */
 ```
 
+*Note:* The node.js core APIs, by default, use callbacks. These guides will assume you are using [`songbird`](https://www.npmjs.com/package/songbird) to expose the `promise = module.promise.method(...)` helper API (e.g., `promise = fs.promise.readdir(...)`).
+
 # `async/await`
 ## Introduction
 Async functions were added to JavaScript in ES7, giving us the ability to use a synchronous-style syntax for asynchronous programming.
@@ -114,48 +116,48 @@ async ()=> {
 
 # Promises
 ## Introduction
-In ES6, idiomatic asynchronous JavaScript APIs will use the [`Promise` API](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise). JavaScript Promises are a language-supported alternative to node.js callbacks.
+Added to the language in ES6, [`Promise` API](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) will be the standard idiom (in combination with `async/await`) for writing asynchronous JavaScript going forward.
 
 ```node
-fs.promise.readFile(__filename).then(result => ..., err => ...)
-```
+// Consuming a promise API
+let promise = fs.promise.readFile(__filename)
+promise.then(result => {}, err => {})
 
-Promises make many of the same guarantees as callbacks, but are self-enforcing. Because of this, you will never need to enforce any components of the [Promises A+ spec](https://promisesaplus.com). You need only remember to return them:
-
-```node
+// Returning promises
 readFile(name) {
-  let promise = fs.promise.readFile(path.join(__dirname, name))
-  return promise
+  return fs.promise.readFile(path.join(__dirname, name))
 }
 
-readFile('README.md').then(result => console.log(result))
+readFile('README.md')
+	.then(result => {}, err => {})
 ```
 
 ## `.then(onFulfilled, onRejected)`
 
-The primary promise API is `.then(result=>{}, err=>{})`.
+`promise.then(result=>{}, err=>{})` is the primary promise API.
 
 ```node
 fs.promise.readFile(__filename)
-  .then(
-  	result => console.log(String(result)),
-  	err => console.log(err.stack)
-  )
+  .then(function onFulfilled(result) {
+    console.log(String(result)),
+  },
+  function onRejected(err) {
+    console.log(err.stack)
+  })
 ```
 
-Additional details:
+How `promise.then()` works:
 
 1. Both `onFulfilled` and `onRejected` are optional
-  - `onFulfilled` takes the `result`
-  - `onRejected` takes the `error`
-  - Either `onFulfilled` or `onRejected` will be called, **never both**
-  - `onFulfilled` or `onRejected` will be called **only once**
-1. `.then()` returns a new `Promise` that
-  - Fulfills to the return value of `onFulfilled` or `onRejected`
-  - Rejects to error thrown (and caught) in `onFulfilled` or `onRejected`
-1. `.then()` will skip to the next corresponding `onFulfilled` or `onRejected` if one is not passed
-
-*Note:* You'll find many similarities to the **Callback Contract**.
+  - If `promise` is fulfilled, call `onFulfilled` with the `result`
+  - If `promise` is rejected, call `onRejected` with the `error`
+  - `promise` will either be fulfilled or rejected, **never both**
+  - A resolved `promise` will call `onFulfilled` or `onRejected` **only once** per `.then()`
+1. `promise.then()` returns a new `Promise`, `newPromise`
+  - `newPromise` resolves to an error if `onFulfilled` or `onRejected` throws
+  - Otherwise, `newPromise` resolves to the return value of `onFulfilled` or `onRejected`
+1. If `promise` is fulfilled, it will skip all `onRejected` to the next `onFulfilled`
+1. Likewise, if `promise` is rejected, it will skip all `onFulfilled` to the next `onRejected`
 
 ```node
 Promise.resolve(1)
@@ -163,20 +165,21 @@ Promise.resolve(1)
   .then(res => ++res)
   .then(console.log) // 3
   
-// Short-circuit example
+// Skipping onFulfilled/onRejected
 Promise.reject(new Error('fail'))
   .then(() => console.log('hello')) // Never executes
   .then(null, err => err.message) // Convert rejection to fulfillment
+  .then(null, console.log) // Never executes
   .then(console.log) // 'fail'
 ```
 
-Checkout the Nodeschool.io [Promise It Won't Hurt](https://github.com/stevekane/promise-it-wont-hurt) Workshopper to get more comfortable with Promises.
+*Recommended:* To get more comfortable with Promises, checkout the Nodeschool.io [Promise It Won't Hurt](https://github.com/stevekane/promise-it-wont-hurt) Workshopper.
 
 ## `.catch(onRejected)`
 `.catch(onRejected)` is a short-hand for `.then(null, onRejected)`
 
 ## `Promise.all([promises])`
-Convert an array of promises to a single promise that fulfills if all the promises fulfill, or fails if any of the promises fail.
+Converts an array of promises to a single promise that is fulfilled when all the promises are fulfilled, and is rejected otherwise.
 
 ```
 let promises = [Promise.resolve(1), Promise.resolve(2)]
@@ -190,7 +193,7 @@ Promise.all(promises)
   .catch(console.log) // 'fail'
 ```
 
-*Noted:* We will use `Promise.all` to wait on promises in parallel. This is especially useful when combined with `await`:
+*Noted:* Use `Promise.all` to wait on promises in parallel. This is especially useful when combined with `await`:
 
 ```node
 async function ls(dirPath) {
@@ -200,7 +203,8 @@ async function ls(dirPath) {
   let promises = []
   for (let name of await fs.promise.readdir(dirPath)) {
     // Run recursive ls in parallel
-    promises.push(ls(path.join(dirPath, name)))
+    let promise = ls(path.join(dirPath, name))
+    promises.push(promise)
   }
   // Wait for them in parallel
   return _.flatten(await promises)
@@ -225,11 +229,11 @@ The node.js core APIs, by default, use callbacks.
 **Simple Description:**
 
 1. A function passed as the last argument to an async API
-1. Takes 2 arguments: `(err, result) => ...`
+1. Takes 2 arguments: `(err, result) => {}`
 
 
 ```node
-fs.readFile(__filename, (err, result) => ... )
+fs.readFile(__filename, (err, result) => {} )
 ```
 
 Simple right? But beware, [**"Here be dragons!"**](http://en.wikipedia.org/wiki/Here_be_dragons)
@@ -359,3 +363,7 @@ async.parallel([
   (callback) => fs.readdir(callback)
 ], (err, res) => console.log(res[0] + res[1]))
 ```
+
+# Interoperability
+
+*Note:* Promises make many of the same guarantees as callbacks, but are self-enforcing. Because of this, you will never need to enforce any components of the [Promises A+ spec](https://promisesaplus.com).
