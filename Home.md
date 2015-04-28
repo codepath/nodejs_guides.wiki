@@ -37,6 +37,7 @@ Read about our [mission to change the way engineers learn new technologies](http
 	* [JavaScript and Node FUNdamentals](https://leanpub.com/jsfun/read) by Azat Mardan
 	* [Art of Node](https://github.com/maxogden/art-of-node#the-art-of-node) by Max Ogden
 * Primers:
+	* [Node.js Design Patterns: Chapter 1](http://www.nodejsdesignpatterns.com/other/Nodejs_Design_Patterns_Chapter_01.pdf)
 	* [Stream Handbook](https://github.com/substack/stream-handbook#introduction)
 * Newsletters:
 	* [Node Weekly](http://nodeweekly.com/issues)
@@ -52,12 +53,15 @@ Read about our [mission to change the way engineers learn new technologies](http
 	* [Introduction to npm](http://howtonode.org/introduction-to-npm) (Basic)
 	* [NPM tricks](http://www.devthought.com/2012/02/17/npm-tricks/) (Basic)
 	* [Debugging with Node-Inspector](https://strongloop.com/strongblog/whats-new-nodejs-v0-12-debugging-clusters/) (Basic)
+	* [Strange World of Node.js Design Patterns](http://www.mariocasciaro.me/the-strange-world-of-node-js-design-patterns)
 * Videos:
 	* [Debugging node.js with node-inspector](https://www.youtube.com/watch?v=03qGA-GJXjI) (Basic)
 * Podcasts:
 	* [NodeUp](http://nodeup.com)
 * Tools:
 	* [Babel.js ESNext Transpiler](http://babeljs.io)
+* Sample Projects:
+	* [Express Samples](https://github.com/strongloop/express/tree/master/examples)
 
 **JavaScript:**
 
