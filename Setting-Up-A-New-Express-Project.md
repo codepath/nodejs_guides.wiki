@@ -1,6 +1,6 @@
 # Overview
 
-The easiest way to setup a new project is to use a project [generator][generator-guide]. These can be modified if the structure doesn't suit you. Express comes with one built in and is installed using:
+The easiest way to setup a new project is to use a project [generator][generator-guide]. These can be modified if the structure doesn't suit you. Express has built one to help get going quick and is installed using:
 
     npm install express-generator -g
 
