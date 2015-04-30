@@ -36,7 +36,7 @@ console.log(2)
 ## Introduction
 Async functions were added to JavaScript in ES7, giving us the ability to use a synchronous-style syntax for asynchronous programming.
 
-Function marked with the `async` keyword, can use `await` within their body:
+Functions marked with the `async` keyword, can use `await` within their body:
 
 ```node
 async ()=> {
@@ -258,7 +258,7 @@ Here is the complete **Callback Contract**:
 1. Must not throw / must pass resulting error to any available callback
 1. Must be called only once
 
-**Whenever you write a callback, you must remember to follow all of the above requirements or else difficult to debug bugs may occur!**
+**Whenever you write a callback, you must remember to follow all of the above requirements or else difficult-to-debug bugs may occur!**
 
 You will quickly find this to be both tedious and error-prone. As such, callbacks are by definition [anti-patterns](http://en.wikipedia.org/wiki/Anti-pattern#Definition) and are highly discouraged despite their mass adoption.
 
@@ -322,7 +322,7 @@ async.parallel([
 ```
 
 ## Branch
-Branch is a term used to describe an independent chain of control-flow the results in a single value / outcome. Branches tend to correlate will with moving logic to separate functions.
+Branch is a term used to describe an independent chain of control-flow that results in a single value / outcome. Branches tend to correlate well with moving logic to separate functions.
 
 ```node
 // async/await
