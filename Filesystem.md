@@ -8,37 +8,26 @@ All of the `fs` methods require at least one file or directory path, as well as 
 
 ##Examples
 
-First, require the module at the top of the file:
-```node
-let fs = require('fs')
-```
-####Songbird
-[Songbird](https://www.npmjs.com/package/songbird) allows all of Node's async functions to be handled with promises rather than callbacks, including exception handling.
+Note: The node.js core APIs, by default, use callbacks. These guides will assume you are using [`songbird`](http://npmjs.com/package/songbird) to expose the `promise = module.promise.method(...)` helper API (e.g., `promise = fs.promise.readdir(...)`).
 ```
 npm install --save songbird
 ```
-Then in the file:
+
+First, require the module at the top of the file, as well as `songbird`:
 ```node
+let fs = require('fs')
 require('songbird')
 ```
-Here are some basic examples of different operations with and without Songbird:
+
+Here are some basic examples of different operations:
 
 ###Creating a file
 ```node
 let msg = 'Hello, World!'
 
-fs.writeFile('helloworld.txt', msg, (err) => {
-  if (err) throw err;
-  console.log('File created')
-});
+fs.promise.writeFile('helloworld.txt', msg).then(console.log('File created'))
 ```
-**Songbird**:
-```node
-let msg = 'Hello, World!'
-
-fs.promise.writeFile('helloworld.txt', msg).then(console.log('file created'))
-```
-**Stream**:
+**Using stream**:
 ```node
 let msg = 'Hello, World!'
 
@@ -49,25 +38,18 @@ stream.end();
 
 ###Reading a file
 ```node
-fs.readFile('helloworld.txt', 'utf8', (err, data) => {
-  if (err) throw err;
-  console.log(data);
-});
-```
-Here, we set the encoding to `utf8` so `data` returns as a string.
-
-**Songbird**:
-```node
 fs.promise.readFile('helloworld.txt', 'utf8').then(console.log)
 ```
-**Stream**:
+Here we set the encoding to `utf8` so the file content returns as a string.
+
+**Using stream**:
 ```node
 let stream = fs.createReadStream('helloworld.txt')
 stream.on('data', 'utf8', (data) => {
-	console.log(data);
+  console.log(data);
 })
 stream.on('end', () => {
-	stream.close();
+  stream.close();
 })
 ```
 
@@ -79,47 +61,27 @@ Updating files is easy because the above methods for creating files automaticall
 ```node
 let msgToAppend = '\nHow are you?'
 
-fs.appendFile('helloworld.txt', msgToAppend, (err) => {
-  if (err) throw err;
-  console.log('File appended')
-});
+fs.promise.appendFile('helloworld.txt', msgToAppend)
+  .then(console.log('File appended'))
+  .catch(console.log);
 ```
 `appendFile` is very similar to `writeFile`, but the content is added to the end of the file without overwriting anything.
 
-**Songbird**:
-```node
-let msgToAppend = '\nHow are you?'
-
-fs.promise.appendFile('helloworld.txt', msgToAppend).then(console.log('File appended'));
-```
 #####`fs.rename`
 ```node
 let oldPath = 'helloworld.txt'
 let newPath = 'heyworld.txt'
 
-fs.rename(oldPath, newPath, (err) => {
-  if (err) throw err;
-  console.log(`${oldPath} renamed ${newPath}`);
-});
-```
-**Songbird**:
-```node
-let oldPath = 'helloworld.txt'
-let newPath = 'heyworld.txt'
-
-fs.promise.rename(oldPath, newPath).then(console.log(`${oldPath} renamed ${newPath}`));
+fs.promise.rename(oldPath, newPath)
+  .then(console.log(`${oldPath} renamed ${newPath}`))
+  .catch(console.log);
 ```
 
 ####Deleting a file
 ```node
-fs.unlink('helloworld.txt', (err) => {
-  if (err) throw err;
-  console.log('File deleted')
-});
-```
-**Songbird**:
-```node
-fs.promise.unlink('helloworld.txt').then(console.log('File deleted');
+fs.promise.unlink('helloworld.txt')
+  .then(console.log('File deleted')
+  .catch(console.log)
 ```
 #####`rimraf`
 [`rimraf`](http://npmjs.org/package/rimraf) is a useful package that allows non-empty directories to be deleted, while `fs.unlink` does not. **It also allows recursive deletion, so be careful not to accidentally erase the file you're working on.**
@@ -130,19 +92,64 @@ Once it's installed:
 ```
 let rimraf = require('rimraf');
 
-rimraf('path/to/directory', (err) => {
-  if (err) throw err;
+rimraf.promise('path/to/directory')
+      .then(console.log('Directory deleted'))
+      .catch(console.log);
+```
+
+##`fs.stat`
+`fs.stat` returns a [`stats` object](https://nodejs.org/api/fs.html#fs_class_fs_stats) filled with data about whichever path was passed as an argument, including its size and the dates it was last accessed and modified. `Stats` also includes a number of helper methods for determining the given path's function in the file system, such as `isFile` and `isDirectory`: 
+```node
+async ()=> {
+  let stat = await fs.promise.stat('foo/bar')
+  if (stat.isDirectory()) {
+    // do work
+  }
+}()
+```
+
+##`fs.watch` & chokidar
+`fs.watch` (and `fs.watchFile`) tracks any changes made in a given file or directory, and returns a `rename` or `change` event.
+```node
+fs.watch('path/to/file/or/dir', (event, filename) => {
+  if (event === 'rename') {
+    console.log('File was renamed or deleted');
+  } else if (event === 'change') {
+    console.log('File was changed');
+  }
+})
+```
+However, `fs.watch` is well known to be [unreliable](https://nodejs.org/api/fs.html#fs_caveats) across different platforms. For example, the `filename` callback parameter is actually not reported on OSX. Furthermore, often simple changes are reported as `rename` events.
+
+####chokidar
+[`chokidar`](https://www.npmjs.com/package/chokidar) is a package that wraps `fs.watch` and `fs.watchFile` and effectively resolves their unreliability. 
+```node
+let chokidar = require('chokidar');
+
+let watcher = chokidar.watch('.', {ignored: 'node_modules'})
+
+watcher.on('all', (event, path, stat) => {
+  console.log(event, path);
+  if (event === 'change') {
+    console.log(stat);
+  }
 });
+```
+This example assigns a watcher to the entire current directory (`'.'`), to register all events, ignoring `node_modules/`.
+
+`add`, `addDir`, `change` events each return the same `stats` object as `fs.stat` above.
+
+Additional files can easily be added to the watcher (in cases when not all files are already being watched) with:
+```node
+watcher.add('addition.txt')
+```
+And removed:
+```node
+watcher.unwatch('someFile.js');
 ```
 
 ##fs-extra
-[`fs-extra`](http://npmjs.org/package/fs-extra) is a third-party package that wraps the core `fs` module and provides a few more helpful methods. Once it's installed, the core `fs` isn't needed.
+[`fs-extra`](http://npmjs.org/package/fs-extra) is a third-party package that wraps `fs` and provides a few more helpful methods. Once it's `npm install`ed, requiring the core `fs` module is unnecessary.
 ```node
 let fs = require('fs-extra')
 ```
-
-##fs.stat
-Todo...
-
-##fs.watch & chokidar
-Todo...
