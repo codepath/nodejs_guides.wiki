@@ -5,7 +5,7 @@
 
 Using [`express-then`](https://www.npmjs.com/package/express-then), middleware can (should) be written using `async` functions:
 
-```es7
+```node
 // Callback-based middleware with promises
 app.get('/', (req, res, next) => {
     let promise = foo()
