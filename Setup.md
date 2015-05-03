@@ -167,6 +167,7 @@ Sublime Text setup steps:
 
 ### IDE Alternatives (in order)
 
+* [Visual Studios Code](https://code.visualstudio.com) (Free)
 * [Jetbrains WebStorm](https://www.jetbrains.com/webstorm/) ($50 after trial) ([Features](https://www.jetbrains.com/webstorm/features/#nodejs), [Configuration](https://www.jetbrains.com/idea/help/running-and-debugging-node-js.html))
 * [Jetbrains IntelliJ](https://www.jetbrains.com/idea) ($199 after trial) ([Features](https://www.jetbrains.com/idea/features/nodejs.html), [Configuration](https://www.jetbrains.com/idea/help/running-and-debugging-node-js.html))
 * [Nodeclipse](http://www.nodeclipse.org) (Free)
