@@ -35,6 +35,8 @@ app.use(then(async (req, res, next) => {
 }))
 ```
 
+*NOTE:* `next` ignores non-error arguments.
+
 ## References
 
 - [How to Write Middleware for Express](https://stormpath.com/blog/how-to-write-middleware-for-express-apps/?utm_source=nodeweekly&utm_medium=email) (Basic, Comprehensive)
