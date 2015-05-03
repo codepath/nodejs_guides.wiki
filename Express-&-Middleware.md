@@ -6,23 +6,32 @@
 Using [`express-then`](https://www.npmjs.com/package/express-then), middleware can (should) be written using `async` functions:
 
 ```node
-// Old-way: Callback-based middleware with promises
+// Callback-based middleware with promises
 app.get('/', (req, res, next) => {
     let promise = foo()
     .then(bar)
     .then(()=>{
         res.end()
     })
-
-    nodeify(promise, next)
+    .catch(next)
 }))
 
-// Better: Rewritten with express-then
+// Better (Route): Rewritten with express-then (error passed to next)
 app.get('/', then(async (req, res) => {
-  await foo()
-  await bar()
- 
-  res.end()
+    await foo()
+    await bar()
+    res.end()
+}))
+
+// Better (Middleware): Continue to next middleware
+app.use(then(async (req, res, next) => {
+    req.user = await db.findById(req.query.id)
+
+    // Continue to next middleware
+    next()
+  
+    // Optionally, do something else
+    debugger('some message')
 }))
 ```
 
