@@ -152,3 +152,9 @@ As with any programming, debugging will be a constant necessity. You'll recall t
 - [`less`](http://lesscss.org/) (CSS Pre-compiler)
 - [`package.json`](http://browsenpm.org/package.json) (Documentation)
 - [Express Routing](http://expressjs.com/guide/routing.html) (Documentation)
+
+[testing-guide]: http://guides.codepath.com/nodejs/Testing
+[rendering-guide]: http://guides.codepath.com/nodejs/Rendering
+[setup]: http://guides.codepath.com/nodejs/Setup
+[debugging-guide]: http://guides.codepath.com/nodejs/Debugging
+[generator-guide]: http://guides.codepath.com/nodejs/Project-Generators
