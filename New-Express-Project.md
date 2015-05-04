@@ -48,25 +48,23 @@ The default files and directories will look like below:
 
 Express generator creates the following default package.json (for in-depth explanations of package.json keys, check [this][package.json]):
 
-```json
-{
-  "name": "myapp",              // required field that names your app
-  "version": "0.0.0",           // required field managing the version
-  "private": true,              //
-  "scripts": {
-    "start": "node ./bin/www"   // used as npm scripts
-  },
-  "dependencies": {
-    "body-parser": "~1.12.0",   // Node.js body parsing middleware
-    "cookie-parser": "~1.3.4",  // cookie parsing with signatures
-    "debug": "~2.1.1",          // tiny node.js debugging utility modelled after node core's debugging technique
-    "express": "~4.12.2",       // Express
-    "jade": "~1.9.2",           // whitespace-sensitive template language for writing HTML
-    "morgan": "~1.5.1",         // HTTP request logger middleware
-    "serve-favicon": "~2.2.0"   // middleware for serving a favicon
-  }
-}
-```
+    {
+      "name": "myapp",              // required field that names your app
+      "version": "0.0.0",           // required field managing the version
+      "private": true,              
+      "scripts": {
+        "start": "node ./bin/www"   // used as npm scripts
+      },
+      "dependencies": {
+        "body-parser": "~1.12.0",   // Node.js body parsing middleware
+        "cookie-parser": "~1.3.4",  // cookie parsing with signatures
+        "debug": "~2.1.1",          // tiny node.js debugging utility modelled after node core's debugging technique
+        "express": "~4.12.2",       // Express
+        "jade": "~1.9.2",           // whitespace-sensitive template language for writing HTML
+        "morgan": "~1.5.1",         // HTTP request logger middleware
+        "serve-favicon": "~2.2.0"   // middleware for serving a favicon
+      }
+    }
 
 There are a lot of packages in there, for now don't worry too much about them. To learn further about what each of those do you can look them up on [www.npmjs.org](www.npmjs.org).
 
