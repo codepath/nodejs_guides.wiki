@@ -44,7 +44,6 @@ The default files and directories will look like below:
 
 Express generator creates the following default package.json (for in-depth explanations of package.json keys, check [this][package.json]):
 
-```node
     {
       "name": "myapp",              // required field that names your app
       "version": "0.0.0",           // required field managing the version
@@ -62,7 +61,6 @@ Express generator creates the following default package.json (for in-depth expla
         "serve-favicon": "~2.2.0"   // middleware for serving a favicon
       }
     }
-\```
 
 There are a lot of packages in there, for now don't worry too much about them. To learn further about what each of those do you can look them up on [www.npmjs.org](www.npmjs.org).
 
