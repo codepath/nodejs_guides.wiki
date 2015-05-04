@@ -95,7 +95,7 @@ This is utilizing the Jade view rendering engine to populate the information abo
 
 If you've followed the [Setup guide][setup], then launch your app this way:
     
-    bodemon app.js
+    bodemon ./bin/www
 
 You should see your app in the browser at http://localhost:3000/
     
@@ -135,16 +135,20 @@ Testing is an important part of Node.js development and there are helpful framew
 
 As with any programming, debugging will be a constant necessity. You'll recall that "Morgan" was added to our default project. This is one of the logger middleware packages that will help when debugging. For more on debugging, check out the complete guide [here][debugging-guide].
 
-[express-guides]: http://expressjs.com/guide/routing.html
-[express-gen]: http://expressjs.com/starter/generator.html
-[debugging-guide]: debugging-guide
-[rendering-guide]: rendering-guide
-[testing-guide]: testing-guide
-[generator-guide]: generator-guide
-[mustache]: http://mustache.github.io/mustache.5.html
-[hogan]: http://twitter.github.io/hogan.js/
-[less]: http://lesscss.org/
-[jade]: http://jade-lang.com/
-[package.json]: http://browsenpm.org/package.json
-[setup]: http://guides.codepath.com/nodejs/Setup
-[routes]: http://expressjs.com/guide/routing.html
+# Guides
+
+- [Setup](http://guides.codepath.com/nodejs/Setup)
+- [Debugging](http://guides.codepath.com/nodejs/Debugging)
+- [Rendering](http://guides.codepath.com/nodejs/Rendering)
+- [Testing](http://guides.codepath.com/nodejs/Testing)
+- [Project Generators](http://guides.codepath.com/nodejs/Project-Generators)
+
+# References
+
+- [`mustache`](http://mustache.github.io/mustache.5.html) (Templating)
+- [`hogan`](http://twitter.github.io/hogan.js/) (Templating)
+- [`jade`](http://jade-lang.com/) (Templating)
+- [`express-gen`](http://expressjs.com/starter/generator.html) (Express Project Generator)
+- [`less`](http://lesscss.org/) (CSS Pre-compiler)
+- [`package.json`](http://browsenpm.org/package.json) (Documentation)
+- [Express Routing](http://expressjs.com/guide/routing.html) (Documentation)
