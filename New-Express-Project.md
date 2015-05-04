@@ -90,6 +90,12 @@ app.use('/', routes);
 app.use('/users', users);
 ```
 
+## What is bin/www?
+
+In Express 4.0, all middleware has been removed so that they can be maintained and updated independently from core Express (except the static middleware), thus they need to be called separately (what you see in *app.js*).
+
+The ``bin\`` directory serves as a location where you can define your various startup scripts with appropriate configurations, the **www** is an example on how it should look. Ultimately you could have startup script, such as: *test*, *stop* or *restart*. Having this structure allows you to modularize configurations *without touching the app.js*.
+
 # Create Hello World
 
 The **app.js** expects your routes to be defined in a new directory with appropriate javascript files. To get our "Hello World" up and running we'll need to navigate to the ``/project-folder/routes/`` where we'll find the **index.js** in which you'll notice something like below, except it says **"Hello Express"**, modify this so it reflects below:
