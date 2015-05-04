@@ -90,7 +90,7 @@ app.use('/', routes);
 app.use('/users', users);
 ```
 
-## What is bin/www?
+## Configuration Scripts (bin/www)
 
 In Express 4.0, all middleware has been removed so that they can be maintained and updated independently from core Express (except the static middleware), thus they need to be called separately (what you see in *app.js*).
 
