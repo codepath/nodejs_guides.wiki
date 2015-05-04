@@ -92,7 +92,7 @@ app.use('/users', users);
 
 # Create Hello World
 
-The **app.js** now expects your routes to be defined elsewhere. To get our "Hello World" up and running lets replace any other routes with the following in your **index.js**:
+The **app.js** expects your routes to be defined in a new directory with appropriate javascript files. To get our "Hello World" up and running we'll need to navigate to the ``/project-folder/routes/`` where we'll find the **index.js** in which you'll notice something like below, except it says **"Hello Express"**, modify this so it reflects below:
 
 ```node
 /* GET home page. */
