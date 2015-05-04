@@ -94,7 +94,7 @@ app.use('/users', users);
 
 In Express 4.0, all middleware has been removed so that they can be maintained and updated independently from core Express (except the static middleware), thus they need to be called separately (what you see in *app.js*).
 
-The ``bin/`` directory serves as a location where you can define your various startup scripts with appropriate configurations, the **www** is an example on how it should look. Ultimately you could have several startup scripts, such as: *test*, *stop* or *restart*. Having this structure allows you to modularize configurations *without touching the app.js*.
+The ``bin/`` directory serves as a location where you can define your various startup scripts with appropriate configurations, the **www** is an example on how this should look. Ultimately you could have several startup scripts, such as: *test*, *stop* or *restart*. Having this structure allows you to modularize configurations *without touching the app.js*.
 
 # Create Hello World
 
