@@ -44,6 +44,7 @@ The default files and directories will look like below:
 
 Express generator creates the following default package.json (for in-depth explanations of package.json keys, check [this][package.json]):
 
+```node
     {
       "name": "myapp",              // required field that names your app
       "version": "0.0.0",           // required field managing the version
@@ -61,6 +62,7 @@ Express generator creates the following default package.json (for in-depth expla
         "serve-favicon": "~2.2.0"   // middleware for serving a favicon
       }
     }
+\```
 
 There are a lot of packages in there, for now don't worry too much about them. To learn further about what each of those do you can look them up on [www.npmjs.org](www.npmjs.org).
 
@@ -74,22 +76,28 @@ When you install a library with npm it is installed into the project you’re wo
 
 You may notice some error handlers and usage of different modules and middleware that was added by the Express project generator. For now, we'll ignore most of this as the topics relevant to them will get covered in other guides. However, the following two items are a light introduction to *routes*:
 
+```node
     var routes = require('./routes/index');
     var users = require('./routes/users');
+\```
 
 Notice the folder in the project called **"routes"** and this topic will be covered in greater detail [here][routes], but for now know that the below defines the "home" and "users" pathes:
 
+```node
     app.use('/', routes);
     app.use('/users', users);
+\```
 
 # Create Hello World
 
 The **app.js** now expects your routes to be defined elsewhere. To get our "Hello World" up and running lets replace any other routes with the following in your **index.js**:
 
+```node
     /* GET home page. */
     router.get('/', function(req, res, next) {
       res.render('index', { title: 'Hello World!' });
     });
+\```
 
 This is utilizing the Jade view rendering engine to populate the information above in the views listed in the folder **views** creating a level of MVC encapsulation.
 
@@ -107,9 +115,11 @@ Well done!
 
 There are a few simple things you can do to improve your environment to start out. Lets open up the **package.json** again and head down to the **"scripts"** key. Lets replace the "start" script with the following to add auto-updating when we make changes to our project:
 
+```node
     "scripts": {
         "start": "nodemon --exec babel-node -- --optional strict --stage 1 --  ./bin/www"
     },
+\```
 
 To execute this new script, simply type: ``npm start``
 
