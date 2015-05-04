@@ -2,13 +2,17 @@
 
 The easiest way to setup a new project is to use a project [generator][generator-guide] as they create the necessary skeleton and sometimes best practices. Express has built one to help get going quick and is installed using:
 
-    npm install express-generator -g
+```bash
+npm install express-generator -g
+```
 
 # Generate Your App
 
 In one line, you'll create a directory and some dependencies to your **package.json**. Run the Express app generator and create your app directory with below:
     
-    express myapp
+```bash
+express myapp
+```
 
 Once you've created the default app you'll need to install all the dependencies. Do this by executing the command ``npm install`` and now you'll see the directory **"node_modules"** generated in your project.
 
@@ -44,23 +48,25 @@ The default files and directories will look like below:
 
 Express generator creates the following default package.json (for in-depth explanations of package.json keys, check [this][package.json]):
 
-    {
-      "name": "myapp",              // required field that names your app
-      "version": "0.0.0",           // required field managing the version
-      "private": true,              //
-      "scripts": {
-        "start": "node ./bin/www"   // used as npm scripts
-      },
-      "dependencies": {
-        "body-parser": "~1.12.0",   // Node.js body parsing middleware
-        "cookie-parser": "~1.3.4",  // cookie parsing with signatures
-        "debug": "~2.1.1",          // tiny node.js debugging utility modelled after node core's debugging technique
-        "express": "~4.12.2",       // Express
-        "jade": "~1.9.2",           // whitespace-sensitive template language for writing HTML
-        "morgan": "~1.5.1",         // HTTP request logger middleware
-        "serve-favicon": "~2.2.0"   // middleware for serving a favicon
-      }
-    }
+```json
+{
+  "name": "myapp",              // required field that names your app
+  "version": "0.0.0",           // required field managing the version
+  "private": true,              //
+  "scripts": {
+    "start": "node ./bin/www"   // used as npm scripts
+  },
+  "dependencies": {
+    "body-parser": "~1.12.0",   // Node.js body parsing middleware
+    "cookie-parser": "~1.3.4",  // cookie parsing with signatures
+    "debug": "~2.1.1",          // tiny node.js debugging utility modelled after node core's debugging technique
+    "express": "~4.12.2",       // Express
+    "jade": "~1.9.2",           // whitespace-sensitive template language for writing HTML
+    "morgan": "~1.5.1",         // HTTP request logger middleware
+    "serve-favicon": "~2.2.0"   // middleware for serving a favicon
+  }
+}
+```
 
 There are a lot of packages in there, for now don't worry too much about them. To learn further about what each of those do you can look them up on [www.npmjs.org](www.npmjs.org).
 
@@ -75,15 +81,15 @@ When you install a library with npm it is installed into the project you’re wo
 You may notice some error handlers and usage of different modules and middleware that was added by the Express project generator. For now, we'll ignore most of this as the topics relevant to them will get covered in other guides. However, the following two items are a light introduction to *routes*:
 
 ```node
-    var routes = require('./routes/index');
-    var users = require('./routes/users');
+var routes = require('./routes/index');
+var users = require('./routes/users');
 ```
 
 Notice the folder in the project called **"routes"** and this topic will be covered in greater detail [here][routes], but for now know that the below defines the "home" and "users" pathes:
 
 ```node
-    app.use('/', routes);
-    app.use('/users', users);
+app.use('/', routes);
+app.use('/users', users);
 ```
 
 # Create Hello World
@@ -91,17 +97,19 @@ Notice the folder in the project called **"routes"** and this topic will be cove
 The **app.js** now expects your routes to be defined elsewhere. To get our "Hello World" up and running lets replace any other routes with the following in your **index.js**:
 
 ```node
-    /* GET home page. */
-    router.get('/', function(req, res, next) {
-      res.render('index', { title: 'Hello World!' });
-    });
+/* GET home page. */
+router.get('/', function(req, res, next) {
+  res.render('index', { title: 'Hello World!' });
+});
 ```
 
 This is utilizing the Jade view rendering engine to populate the information above in the views listed in the folder **views** creating a level of MVC encapsulation.
 
 If you've followed the [Setup guide][setup], then launch your app this way:
-    
-    bodemon ./bin/www
+
+```bash    
+bodemon ./bin/www
+```
 
 You should see your app in the browser at http://localhost:3000/
     
@@ -113,10 +121,10 @@ Well done!
 
 There are a few simple things you can do to improve your environment to start out. Lets open up the **package.json** again and head down to the **"scripts"** key. Lets replace the "start" script with the following to add auto-updating when we make changes to our project:
 
-```node
-    "scripts": {
-        "start": "nodemon --exec babel-node -- --optional strict --stage 1 --  ./bin/www"
-    },
+```json
+"scripts": {
+    "start": "nodemon --exec babel-node -- --optional strict --stage 1 --  ./bin/www"
+},
 ```
 
 To execute this new script, simply type: ``npm start``
@@ -131,9 +139,11 @@ There are a few options with regards to view rendering engines and therefore a s
 
 With the Express project generator you get the option of creating with these view rendering engines:
 
-    -e, --ejs           add ejs engine support (defaults to jade)
-        --hbs           add handlebars engine support
-    -H, --hogan         add hogan.js engine support
+```bash
+-e, --ejs           add ejs engine support (defaults to jade)
+    --hbs           add handlebars engine support
+-H, --hogan         add hogan.js engine support
+```
 
 ## Create Your First Test
 
@@ -161,8 +171,16 @@ As with any programming, debugging will be a constant necessity. You'll recall t
 - [`package.json`](http://browsenpm.org/package.json) (Documentation)
 - [Express Routing](http://expressjs.com/guide/routing.html) (Documentation)
 
-[testing-guide]: http://guides.codepath.com/nodejs/Testing
-[rendering-guide]: http://guides.codepath.com/nodejs/Rendering
-[setup]: http://guides.codepath.com/nodejs/Setup
+[express-guides]: http://expressjs.com/guide/routing.html
+[express-gen]: http://expressjs.com/starter/generator.html
 [debugging-guide]: http://guides.codepath.com/nodejs/Debugging
+[rendering-guide]: http://guides.codepath.com/nodejs/Rendering
+[testing-guide]: http://guides.codepath.com/nodejs/Testing
 [generator-guide]: http://guides.codepath.com/nodejs/Project-Generators
+[mustache]: http://mustache.github.io/mustache.5.html
+[hogan]: http://twitter.github.io/hogan.js/
+[less]: http://lesscss.org/
+[jade]: http://jade-lang.com/
+[package.json]: http://browsenpm.org/package.json
+[setup]: http://guides.codepath.com/nodejs/Setup
+[routes]: http://expressjs.com/guide/routing.html
