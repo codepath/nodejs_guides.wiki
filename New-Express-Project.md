@@ -77,14 +77,14 @@ You may notice some error handlers and usage of different modules and middleware
 ```node
     var routes = require('./routes/index');
     var users = require('./routes/users');
-\```
+```
 
 Notice the folder in the project called **"routes"** and this topic will be covered in greater detail [here][routes], but for now know that the below defines the "home" and "users" pathes:
 
 ```node
     app.use('/', routes);
     app.use('/users', users);
-\```
+```
 
 # Create Hello World
 
@@ -95,7 +95,7 @@ The **app.js** now expects your routes to be defined elsewhere. To get our "Hell
     router.get('/', function(req, res, next) {
       res.render('index', { title: 'Hello World!' });
     });
-\```
+```
 
 This is utilizing the Jade view rendering engine to populate the information above in the views listed in the folder **views** creating a level of MVC encapsulation.
 
@@ -117,7 +117,7 @@ There are a few simple things you can do to improve your environment to start ou
     "scripts": {
         "start": "nodemon --exec babel-node -- --optional strict --stage 1 --  ./bin/www"
     },
-\```
+```
 
 To execute this new script, simply type: ``npm start``
 
