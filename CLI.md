@@ -32,14 +32,13 @@ From the above, you can see `process.argv` is a mere array of string values with
 So we will typically use a package like [yargs](https://www.npmjs.com/package/yargs) to provide better argv parsing support:
 
 ```node
-#!/usr/bin/env node
-var argv = require('yargs').argv;
+let argv = require('yargs').argv;
 console.log(`(${argv.x}, ${argv.y})`)
 console.log(Boolean(argv.z))
 ```
 
 ```bash
-$ ./index.js -x 10 -y=21 -z
+$ node ./index.js -x 10 -y=21 -z
 (10,21)
 true
 ```
@@ -63,30 +62,29 @@ process.stdin.pipe(fs.createWriteStream(argv.log))
 ```
 
 ## Commander
-[Commander](https://github.com/tj/commander.js) is a full-featured and popular node module used for easy parsing of command line arguments. Features include auto generated help, command line prompts, and command parsing. 
+[Commander](https://www.npmjs.com/package/commander) is a full-featured and popular package used for easy CLI parsing. Features include auto generated help, command line prompts, and command parsing.
 
-Commander also supports [variadic arguments] on the last argument (https://www.npmjs.com/package/commander#variadic-arguments). This feature allows a variable set of arguments to be passed into a command. [Commander API Documentation](http://tj.github.io/commander.js/)
+Commander also supports [variadic arguments](https://www.npmjs.com/package/commander#variadic-arguments) on the last argument, allowing for a variable number of values to be passed for the last argument.
 
-Using commander, arguments passed to the process are accessible using `.args`
+CLI arguments are accessible using `.args`
 
 ```node
-#!/usr/bin/env node
-var program = require('commander')
+let program = require('commander')
 program.parse(process.argv)
 
+// Parsed arguments in program.args
 console.log('arguments: ' + program.args)
 ```
 
 ```bash
-$ ./index.js one two three
+$ node ./index.js one two three
 arguments: one,two,three
 ```
 
-Options with commander are defined using `.option()` method. This also serves as documentation for the options.
+Define options and optional documentation with the `.option()` method:
 
 ```node
-#!/usr/bin/env node
-var program = require('commander')
+let program = require('commander')
 program
   .options('-c, --color [color]', 'Specify color')
   .parse(process.argv)
@@ -95,12 +93,12 @@ console.log('Color choice: ' + program.color)
 ```
 
 ```bash
-$ ./index.js -c blue
+$ node ./index.js -c blue
 Color choice: blue
 ```
 
 ```bash
-$ ./index.js -h
+$ node ./index.js -h
 
 Usage: index [options]
 
@@ -113,7 +111,6 @@ Options:
 Commander offers variadic arguments on commands. A variadic argument is specified using `...` Only the last argument can be variadic.
 
 ```node
-#!/usr/bin/env node
 let program = require('commander')
 
 program
@@ -125,8 +122,19 @@ program.parse(process.argv)
 ```
 
 ```bash
-$ ./index.js add cheese
+$ node ./index.js add cheese
 Pizza toppings: cheese
-$ ./index.js add cheese peppers
+$ node ./index.js add cheese peppers
 Pizza toppings: cheese,peppers
+```
+
+## Executables
+Treat a node.js file as an executable by adding a [shebang](http://en.wikipedia.org/wiki/Shebang_(Unix)) to the top of the file:
+
+```node
+#!/usr/bin/env node
+```
+and marking it as executable:
+```bash
+chmod path/to/file uga+x
 ```
