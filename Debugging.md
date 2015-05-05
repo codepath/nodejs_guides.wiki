@@ -1,5 +1,7 @@
 # Error Handling
 
+## `Error`
+
 Use the `Error` constructor to create errors:
 
 ```node
