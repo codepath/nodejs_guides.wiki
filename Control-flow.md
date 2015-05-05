@@ -433,14 +433,19 @@ let promise = bluebird.coroutine(function *() {
 
 # References
 
-## Videos
 *Note:* In order of recommendation
+
+## Videos
 - [The Evolution of JavaScript by Jafar Husain from Netflix](https://youtube.com/watch?v=DqMFX91ToLw)
 - [Control Flow Utopia by Forbes Lindsay](https://youtube.com/watch?v=qbKWsbJ76-s)
 
+## Workshoppers
+- [`promise-it-wont-hurt`](http://nodeschool.io/#promise-it-wont-hurt) - `Promise` API workshopper
+- [`learn-generators`](http://nodeschool.io/#learn-generators) - Async generators are an ES6 hack for writing ES7 `async` functions (will teach `async/await` but with `function*/yield` instead)
+
 ## Blogs
 - [HTML5Rocks Promises Tutorial](http://www.html5rocks.com/en/tutorials/es6/promises/)
+- [Taming the Async Beast with ES7](http://pouchdb.com/2015/03/05/taming-the-async-beast-with-es7.html)
 - [You're Missing the Point of Promises](https://gist.github.com/domenic/3889970)
 - [Control-flow Performance Comparison](http://spion.github.io/posts/why-i-am-switching-to-promises.html)
-- [Taming the Async Beast with ES7](http://pouchdb.com/2015/03/05/taming-the-async-beast-with-es7.html)
 - [Promises in Node.js](https://strongloop.com/strongblog/promises-in-node-js-with-q-an-alternative-to-callbacks/)
