@@ -1,4 +1,4 @@
-##Overview
+# Overview
 
 Use the core [`fs` module](https://nodejs.org/api/fs.html) to perform local filesystem operations.
 
@@ -8,9 +8,9 @@ Use the core [`fs` module](https://nodejs.org/api/fs.html) to perform local file
 
 *Note:* Core APIs use callbacks by default. Since callbacks are a [known anti-pattern](http://guides.codepath.com/nodejs/Control-flow#callback-contract), all the guides use promises (via [`songbird`](http://npmjs.com/package/songbird)) instead. Further, examples are assumed to be contained within the context an [`async` function](http://pouchdb.com/2015/03/05/taming-the-async-beast-with-es7.html) where `await` is available.
 
-## Example File CRUD
+# Example File CRUD
 
-### Create
+## Create
 
 ```node
 let msg = 'Hello, World!'
@@ -25,7 +25,7 @@ stream.write(msg);
 stream.end();
 ```
 
-### Read
+## Read
 
 ```node
 let data = await fs.promise.readFile('helloworld.txt', 'utf8')
@@ -41,11 +41,11 @@ stream.on('data', 'utf8', data => console.log(data))
 stream.on('end', () => stream.close())
 ```
 
-### Update
+## Update
 
 Updating files is easy because the above methods for creating files automatically overwrite any content if executed with an existing file path. Other methods for updating files include:
 
-#### Append
+## Append
 
 Append contents to the end of a file with `fs.appendFile`:
 
@@ -55,7 +55,7 @@ await fs.promise.appendFile('helloworld.txt', msgToAppend)
 console.log('File appended')
 ```
 
-#### Move (Rename)
+## Move (Rename)
 
 ```node
 let oldPath = 'helloworld.txt'
@@ -64,16 +64,16 @@ await fs.promise.rename(oldPath, newPath)
 console.log(`${oldPath} renamed ${newPath}`)
 ```
 
-### Delete
+## Delete
 
 ```node
 await fs.promise.unlink('helloworld.txt')
 console.log('File deleted')
 ```
 
-## Additional Functionality
+# Additional Functionality
 
-### `fs.stat`
+## `fs.stat`
 
 Returns a [`Stats` object](https://nodejs.org/api/fs.html#fs_class_fs_stats) with meta data including size and last accessed and modified dates. `Stats` also includes helper methods (e.g., `.isFile()` and `.isDirectory()`): 
 
@@ -84,7 +84,7 @@ if (stat.isDirectory()) {
 }
 ```
 
-### `fs.watch`
+## `fs.watch`
 
 `fs.watch` (and `fs.watchFile`) tracks changes made in a given file or directory, and returns a `rename` or `change` event:
 
@@ -102,7 +102,7 @@ However, `fs.watch` is well known to be [unreliable](https://nodejs.org/api/fs.h
 
 ## 3rd-Party Packages
 
-### `rimraf`
+## `rimraf`
 [`rimraf`](http://npmjs.org/package/rimraf) is a useful package that allows non-empty directories to be deleted, while `fs.unlink` does not. **It also allows recursive deletion, so be careful not to accidentally erase the file you're working on.**
 
 ```
@@ -113,7 +113,7 @@ await rimraf.promise('path/to/directory')
 console.log('Directory deleted')
 ```
 
-### chokidar
+## `chokidar`
 [`chokidar`](https://www.npmjs.com/package/chokidar) is a package that wraps `fs.watch` and `fs.watchFile` and effectively resolves their unreliability:
 
 ```node
@@ -143,7 +143,7 @@ And removed:
 watcher.unwatch('someFile.js')
 ```
 
-### `fs-extra`
+## `fs-extra`
 
 [`fs-extra`](https://www.npmjs.com/package/fs-extra) wraps `fs` to provide additional methods Can be used in place of `fs`:
 
