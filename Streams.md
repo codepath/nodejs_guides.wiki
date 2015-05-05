@@ -1,5 +1,7 @@
 # Streams
 
+### See the [Streams Slidedeck](https://gnab.github.io/remark/remarkise?url=https%3A%2F%2Frawgit.com%2FCrabDude%2Fslides%2Fmaster%2Fstreams.md#1)
+
 **A Node.js Stream, like an Array, is a series of values only over time instead of memory.**
 
 In this guide we'll give a quick [Stream](https://nodejs.org/api/stream.html) overview and provide additional references.
