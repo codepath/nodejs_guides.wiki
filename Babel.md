@@ -35,7 +35,7 @@ Once it's installed, you can run ES6 files like `index.js` above from the termin
 
 Notice that we don't use the `babel` command to execute files. Babel is installed with [two separate CLIs](http://babeljs.io/docs/usage/cli/): `babel` and `babel-node`.
 
-###babel
+###babel:
 **`babel`** compiles files without running them. Running `babel <file>` with no options outputs the file content as stdout:
 ```
 $ babel index.js
