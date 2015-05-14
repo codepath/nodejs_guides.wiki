@@ -68,7 +68,7 @@ Phew. Now that you have some exposure, you can read through the [MDN Guide for G
 
 As you'll see in the [reference provided by MDN][data_structures], there are a number of primitive types (Boolean, null, undefined, Number, String, and Symbol) and the all encompassing Object data type. For an in-depth take a moment to read the reference. In this section, however, we will go a bit into **Objects**.
 
-An **Object** is the base to create all other data structures, such as: **Arrays, Dates, Maps, Sets, and Functions** *(that's right, a Function is an Object)*. Understanding *Objects* and how to effectively manipulate them will be quintissential to becoming an skilled JavaScript developer. We'll go into that further when we talk about [Inheritance and Prototypes][inheritance].
+An **Object** is the base to create all other data structures, such as: **Arrays, Dates, Maps, Sets, and Functions** *(that's right, a Function is an Object)*. Understanding *Objects* and how to effectively manipulate them will be quintissential to becoming an skilled JavaScript developer. We'll go into that further when we talk about [Inheritance and Prototypes][intermediatejs].
 
 You've probably heard of and even used [JSON][JSON], a universal data structure derived from the JavaScript *Object*. If not, *JSON* is a JavaScript *Object* that gets used for light-weight data transmission in the form of a *key-value store* by other languages who then parse the data structure. Just in case you need a refresher, lets take a quick look at an example of my digital persona represented in JSON and then in an Object:
 
@@ -163,7 +163,7 @@ Now that you've gotten a quick primer, some great resources for *tutorial-style*
 - [MDN JavaScript News](https://developer.mozilla.org/en-US/docs/Web/JavaScript/New_in_JavaScript)
 - [DailyJS](http://dailyjs.com/)
 
-[inheritance]: Inheritance
+[intermediatejs]: JavaScript-Intermediate
 [eloquentjs]: http://eloquentjavascript.net/
 [codeschool]: https://www.codeschool.com/paths/javascript
 [dynamictype]: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types#Data_type_conversion
