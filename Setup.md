@@ -131,7 +131,7 @@ We'll frequently use  `nodemon` to create a server daemon to watch our project f
   ```bash
   npm install -g nodemon
   ```
-1. Use nodemon to start your server:
+2. Use nodemon to start your server:
 
   ```bash
   nodemon --exec babel-node -- -- index.js --foo=bar
@@ -139,7 +139,7 @@ We'll frequently use  `nodemon` to create a server daemon to watch our project f
 
   *Note:* The first `--` is to separate `nodemon` arguments from `babel-node` arguments. The second is to separate `babel-node` arguments from `node` arguments.
 
-1. Create bodemon alias:
+3. Create bodemon alias:
 
   ```
   bodemonalias="alias bodemon='nodemon --exec babel-node -- --optional strict --stage 1 -- '"
@@ -154,16 +154,16 @@ We'll frequently use  `nodemon` to create a server daemon to watch our project f
 Sublime Text setup steps:
 
 1. [Sublime Text 3](http://www.sublimetext.com/3)
-1. [Sublime Package Control](https://packagecontrol.io/installation)
-1. [SublimeLinter](https://github.com/SublimeLinter/SublimeLinter3)
-1. [SublimeLinter-contrib-eslint](https://github.com/roadhump/SublimeLinter-eslint)
-1. [babel-eslint](https://github.com/babel/babel-eslint)
+2. [Sublime Package Control](https://packagecontrol.io/installation)
+3. [SublimeLinter](https://github.com/SublimeLinter/SublimeLinter3)
+4. [SublimeLinter-contrib-eslint](https://github.com/roadhump/SublimeLinter-eslint)
+5. [babel-eslint](https://github.com/babel/babel-eslint)
 
     ```bash
     # You likely have eslint & babel installed from before
     npm install -g eslint babel babel-eslint
     ```
-1. [Sublime Babel](https://github.com/babel/babel-sublime)
+6. [Sublime Babel](https://github.com/babel/babel-sublime)
 
 ### IDE Alternatives (in order)
 
