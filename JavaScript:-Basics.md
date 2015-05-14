@@ -30,7 +30,7 @@ var myPersona = {           // literal Object creation, just key-values
 // consecutive variable declaration saves memory (fewer "var" declarations)
 // and protects you from the pitfalls of "variable hoisting"
 
-var updateWorkedHours = function (hoursWorked) { // this is included in hoisting, left it out for clarity
+var updateWorkedHours = function (hoursWorked) { // this is included in hoisting, named function
     if (workHours == undefined) {   // try removing this if statement
         workHours = 0;
     }
