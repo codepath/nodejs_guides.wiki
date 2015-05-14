@@ -1,9 +1,9 @@
 # Overview
 
 >"JavaScript® (often shortened to JS) is a lightweight, interpreted, object-oriented language with first-class functions, most known as the scripting language for Web pages, but used in many non-browser environments as well such as node.js or Apache CouchDB. It is a prototype-based, multi-paradigm scripting language that is dynamic, and supports object-oriented, imperative, and functional programming styles."
-- Mozilla Developer Network
+-Mozilla Developer Network
 
-This guide outlines a practical introduction to understanding JavaScript and a collection of industry-tested resources to further educate yourself deeper on concepts. From this point on the Mozilla Development Network will be referred to as "MDN".
+This guide outlines a practical introduction to understanding JavaScript and a collection of industry-tested resources to further educate yourself deeper on concepts. From this point on the Mozilla Developer Network will be referred to as "MDN".
 
 # Basics
 
@@ -16,7 +16,7 @@ You ready? No? That's okay. Context is often the best way to start, so lets jump
 
 var myPersona = {           // literal Object creation, just key-values
     "name": "Sudo",
-    "skills": [         // an Array assigned to a property of an Object
+    "skills": [             // an Array assigned to a property of an Object
         "JavaScript",
         "hacking",
         "nomad"
@@ -26,9 +26,11 @@ var myPersona = {           // literal Object creation, just key-values
     playTime = false,       // declaration of a Boolean primitive
     workHours;              // defaults to an "undefined" primitive
 
-// (above) BEST-PRACTICE: consecutive variable declaration saves memory (fewer "var" declarations) and protects you from the pitfalls of "variable hoisting"
+// (above) BEST-PRACTICE:
+// consecutive variable declaration saves memory (fewer "var" declarations)
+// and protects you from the pitfalls of "variable hoisting"
 
-var updateWorkedHours = function (hoursWorked) { // even this can be included in hoisting
+var updateWorkedHours = function (hoursWorked) { // this is included in hoisting, left it out for clarity
     if (workHours == undefined) {   // try removing this if statement
         workHours = 0;
     }
@@ -60,7 +62,7 @@ true
 Uncaught ReferenceError: newHours is not defined
 ```
 
-Phew. Now that you have some exposure, you can read through the [MDN Guide for Grammar][mdn-grammar] to get some depth of the keywords and topics shown in the example. For reference, the example showed the following topics: *hoisting, dynamic-typing, type literals, self-invoking functions, variable & function declaration, simple expression, and scope*. Two especially important concepts are **hoisting** ([link][hoisting]) and **dynamic-typing** ([link][dynamictype]) as they play a larger role in understanding how your code gets processed and how data [flows][mdn-flow] through variables in your program.
+Phew. Now that you have some exposure, you can read through the [MDN Guide for Grammar][mdn-grammar] to get some depth of the keywords and topics shown in the example. For reference, the example showed the following topics: *hoisting, dynamic-typing, type literals, self-invoking functions, variable & function declaration, simple expression, and scope*. Two especially important concepts are **hoisting** ([link][hoisting]) and **dynamic-typing** ([link][dynamictype]) as they play a larger role in understanding how your code gets processed and how data flows through variables in your program.
 
 ## Data Structures & Types
 
@@ -84,7 +86,7 @@ var myPersona =
 };
 ```
 
-Pretty simple and light yeah? Now look at an Object:
+Pretty simple yeah? Now look at an Object:
 
 **Object**
 ```JavaScript
