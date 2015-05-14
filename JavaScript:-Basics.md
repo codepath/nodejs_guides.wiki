@@ -136,7 +136,9 @@ One of the common pitfals with equality operators in JavaScript is understanding
 * **===** - strict equality that requires types of the operands to be the same
 * **==** - loose equality that includes type casting for the operands
 
-New to the mix with ECMAScript 6 is the *Object.is*, which changes the simple mentality of its predecessors. For an in-depth I suggest reviewing the referenced guide above from MDN.
+New to the mix with ECMAScript 6 is the **Object.is**, which changes the simple mentality of its predecessors. 
+
+> "Aside from the way it treats **NaN**, generally, the only time **Object.is**'s special behavior towards zeros is likely to be of interest is in the pursuit of certain *meta-programming schemes*, especially regarding property descriptors when it is desirable for your work to mirror some of the characteristics of **Object.defineProperty**. If your use case does not require this, it is suggested to avoid **Object.is** and use **===** instead." -Mozilla Developer Network
 
 # Continued Learning
 
