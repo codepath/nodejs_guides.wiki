@@ -115,7 +115,7 @@ console.log(myPersona.awesomeness); // 11
 
 As you can see above an *Object* in JavaScript has the ability to *perform actions via calling specified and inherited functions (or methods)*, whereas adding these to JSON would break the universal format.
 
-Now that you have the general idea, now it's time to learn more about *Functions*.
+Now that you have the general idea, time to learn more about *Functions*.
 
 ## Functions
 
