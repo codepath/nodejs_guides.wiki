@@ -18,7 +18,7 @@ Read about our [mission to change the way engineers learn new technologies](http
 ## Runtime
 
 * [[Basic JavaScript|Basic JavaScript]]
-* [[Intermediate JavaScript|JavaScript Intermediate]]
+* [[Intermediate JavaScript|Intermediate JavaScript]]
 * [[Node.js Basics|Nodejs Basics]]
 
 ## Server Structure
