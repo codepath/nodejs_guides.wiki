@@ -12,7 +12,8 @@ This guide outlines a practical introduction to understanding JavaScript and a c
 You ready? No? That's okay. Context is often the best way to start, so lets jump in with an example:
 
 ```JavaScript
-// White Space (including tabs) have little meaning except within quotes beyond readability
+// White Space (including tabs) have little meaning
+// beyond readability except within quotes
 
 var myPersona = {           // literal Object creation, just key-values
     "name": "Sudo",
