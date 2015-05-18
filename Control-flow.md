@@ -436,6 +436,7 @@ let promise = bluebird.coroutine(function *() {
 *Note:* In order of recommendation
 
 ## Videos
+- [Redemption from Callback Hell](https://www.youtube.com/watch?v=hf1T_AONQJU&feature=youtu.be)
 - [The Evolution of JavaScript by Jafar Husain from Netflix](https://youtube.com/watch?v=DqMFX91ToLw)
 - [Control Flow Utopia by Forbes Lindsay](https://youtube.com/watch?v=qbKWsbJ76-s)
 
@@ -446,6 +447,7 @@ let promise = bluebird.coroutine(function *() {
 ## Blogs
 - [HTML5Rocks Promises Tutorial](http://www.html5rocks.com/en/tutorials/es6/promises/)
 - [Taming the Async Beast with ES7](http://pouchdb.com/2015/03/05/taming-the-async-beast-with-es7.html)
+- [We have a Problem with Promises](http://pouchdb.com/2015/05/18/we-have-a-problem-with-promises.html) - Common `Promise` mistakes explained
 - [You're Missing the Point of Promises](https://gist.github.com/domenic/3889970)
 - [Control-flow Performance Comparison](http://spion.github.io/posts/why-i-am-switching-to-promises.html)
 - [Promises in Node.js](https://strongloop.com/strongblog/promises-in-node-js-with-q-an-alternative-to-callbacks/)
