@@ -124,6 +124,12 @@ let skills = [               // an Array literal
     "hacking",
     "nomad",
 ]
+
+console.log('\nfor loop:')  // a standard for-loop
+for (let i = 0; i < skills.length; i++) {
+    console.log(skills[i])  // Logs "JavaScript", "hacking", "nomad" to stdout
+}
+
 skills.greeting = "Hello"   // a non-iterable (not part of the Array) property
 
 console.log('\nfor in loop:')
