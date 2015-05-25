@@ -127,8 +127,8 @@ let skills = [               // an Array literal assigned to an object property
 skills.greeting = "Hello"   // a non-iterable (not part of the Array) property
 
 console.log('\nfor in loop:')
-for (let k in skills) {    // k set to the property names in the object
-   console.log(k)       // Logs "0", "1", "2", "greeting" to stdout
+for (let k in skills) {     // k set to the property names in the object
+   console.log(k)           // Logs "0", "1", "2", "greeting" to stdout
 }
 
 console.log('\nfor of loop:')
