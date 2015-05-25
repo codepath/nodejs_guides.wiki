@@ -119,7 +119,7 @@ for (variable of object) {
 Lets step through the iterable `skills` **`Array`** embedded in our `myPersona` **`Object`** to demonstrate the difference between `for...in` and `for...of`:
 
 ```JavaScript
-let skills = [               // an Array literal assigned to an object property
+let skills = [               // an Array literal
     "JavaScript",
     "hacking",
     "nomad",
