@@ -219,7 +219,7 @@ In this case, reviewing [MDN's function guide][mdn-functions] (or [EloquentJS][e
 
 The last topic to cover in this practical primer are JavaScript operators. For reference, here's the [complete list of JavaScript operators on MDN][mdn-operators].
 
-A common pitfals with equality operators in JavaScript is understanding why you should only use "strict" equality operator: `===` & `!==`. MDN has a great [in-depth guide on equality][mdn-equality] with comparison charts, but here's a quick summary:
+A common pitfall with equality operators in JavaScript is understanding why you should only use "strict" equality operator: `===` & `!==`. MDN has a great [in-depth guide on equality][mdn-equality] with comparison charts, but here's a quick summary:
 
 * `===` - strict equality that also compares operand types
 * `==` - loose equality that coerces operands to the same type before checking
