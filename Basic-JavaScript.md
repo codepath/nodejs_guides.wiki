@@ -17,7 +17,7 @@ You ready? No? That's okay. Context is often the best way to start, so lets jump
 
 let workHours               // Declare variable with let, defaults to undefined
 let playTime = false        // Initialize with a boolean primitive value
-let myPersona = {               // Object literal creation, just key-values
+let myPersona = {           // Object literal creation, just key-values
     name: "Sudo",
     skills: [               // an Array literal assigned to an object property
         "JavaScript",
@@ -47,7 +47,6 @@ function timeToPlay (decision) {                // A named function
     return playTime
 }
 
-
 // I'm ready to play after 19 hours
 console.log(timeToPlay(true))                   // Logs "true" to stdout
 console.log(playTime)                           // Logs "true" to stdout
@@ -61,11 +60,93 @@ myPersona.title = "Mr. Awesome"                 // Create and set "title" on myP
 
 Phew. Now that you have some exposure, you can read through the [MDN Guide for Grammar][mdn-grammar] to get some depth of the keywords and topics shown in the example. For reference, the example showed the following topics: *[dynamic-typing](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types#Data_type_conversion), type literals, variable & function declaration, simple expression, and scope*.
 
+## Loops, Expressions, & Conditionals
+
+For the most part loops, expressions, and conditionals remain similar to other languages. See the MDN references([loops][mdn-loops] & [expressions][mdn-expressions]) for a full overview.
+
+### Truthy and Falsy Values
+
+In JavaScript sometimes values that seem like they should evaluate one way actually evaluate another.
+
+**Values that evaluate to false**
+
+```JavaScript
+0;
+'';         // an empty string
+NaN;        // JavaScript's "not-a-number" primitive
+null;
+undefined;  // be careful -- undefined can be redefined!
+```
+
+**Values that evaluate to true**
+
+```JavaScript
+'0';        // because it's a string
+'a string';
+[];         // an empty array
+{};         // an empty object
+1;          // any non-zero number
+```
+
+Any other values missed here will evaluate to `true`.
+
+### Iteratives
+
+#### for...in statement
+
+```JavaScript
+for (variable in object) {
+  statements
+}
+```
+
+**For** every property **in** an **object** what is the **key**. An in-depth available in the [MDN reference][mdn-forin].
+
+#### for...of statement
+
+*Available in ECMAScript 6*
+
+```JavaScript
+for (variable of object) {
+  statements
+}
+```
+
+**For** every property **of** an *iterable* **object**, such as an *Array*, *Map*, or *Set*, what is the **value**. An in-depth available in the [MDN reference][mdn-forof].
+
+#### Loops by Example
+
+Lets step through the iterable `skills` **`Array`** embedded in our `myPersona` **`Object`** to demonstrate the difference between `for...in` and `for...of`:
+
+```JavaScript
+let skills = [               // an Array literal assigned to an object property
+    "JavaScript",
+    "hacking",
+    "nomad",
+]
+skills.greeting = "Hello"   // a non-iterable (not part of the Array) property
+
+console.log('\nfor in loop:')
+for (let k in skills) {    // k set to the property names in the object
+   console.log(k)       // Logs "0", "1", "2", "greeting" to stdout
+}
+
+console.log('\nfor of loop:')
+for (let v of skills) {     // v set to values of the properties in the iterable object
+   console.log(v)           // Logs "JavaScript", "hacking", "nomad" to stdout
+                            // Excludes the non-iterable property 'greeting'
+}
+```
+
+If you try to use the complete `myPersona` **`Object`** from our previous example you'd get an error with `for...of` because a base object doesn't have the necessary [`Symbol.iterator`][mdn-symboliterator] implementation.
+
 ## Data Structures & Types
 
-As you'll see in the [reference provided by MDN][data_structures], there are a number of primitive types (`Boolean`, `null`, `undefined`, `Number`, `String`, and `Symbol`) and the all encompassing `Object` data type. For an in-depth take a moment to read the reference. In this section, however, we will go a bit into **Objects**.
+As you'll see in the [reference provided by MDN][data_structures], there are a number of primitive types (`Boolean`, `null`, `undefined`, `Number`, `String`, and `Symbol`) and the all encompassing `Object` data type. For an in-depth take a moment to read the above reference. In this section, however, we will go a bit into **Objects**.
 
 An **Object** is the base to create all other non-Primitive data structures (e.g., **Arrays, Dates, Maps, Sets, and Functions** *(that's right, a Function is an Object)*). Understanding `Object`s and how to effectively manipulate them will be quintissential to becoming a skilled JavaScript developer. We'll go into that further when we talk about [Inheritance and Prototypes][intermediatejs].
+
+### Objects by Example
 
 You've probably heard of and even used [JSON][JSON], JavaScript Object Notation, a universal data structure derived from the JavaScript *Object* for light-weight data transmission in the form of a *key-value store* by other languages. Here's a JSON refresher using my digital persona and then as an Object:
 
@@ -106,7 +187,7 @@ let myPersona =
         title: "Mr. Awesome"
     },
     // Supports non-primitives beside Object/Array
-    weaknesses: new Error('No weaknesses!')
+    weaknesses: new Error('No weaknesses!'),
     upAwesomeness(levelup) {                        // Object method shorthand
         this.awesomeness += levelup                 // "this" keyword refers to myPersona
     },
@@ -130,7 +211,7 @@ There are three concepts to understand about JavaScript functions:
 
 * Functions inherit from `Object`
 * Functions have scope
-* Functions can be nested to create a [closure](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Closures)
+* Functions can be nested to create a [closure][mdn-closures]
 
 In this case, reviewing [MDN's function guide][mdn-functions] (or [EloquentJS][eloquentfn]) will give the best overview. You've already seen a few examples of these concepts now it's time to dive a bit deeper.
 
@@ -143,7 +224,7 @@ A common pitfals with equality operators in JavaScript is understanding why you 
 * `===` - strict equality that also compares operand types
 * `==` - loose equality that coerces operands to the same type before checking
 
-One minor caveat involves checking `Number.NaN`, where both of the following are `false`: `NaN == NaN` and `NaN === NaN`. For checking `NaN`, use [`Object.is(a, b)`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/is) instead.
+One minor caveat involves checking `Number.NaN`, where both of the following are `false`: `NaN == NaN` and `NaN === NaN`. For checking `NaN`, use [`Object.is(a, b)`][[mdn-objectis]] instead.
 
 # Continued Learning
 
@@ -163,7 +244,6 @@ Now that you've read the quick primer, some great resources for *tutorial-style*
 - [MDN JavaScript Guide][mdn-guide] - A go-to for in-depth coverage
 - [MDN JavaScript Reference][mdn-reference] - An industry standard
 
-
 # Tools
 
 - [JSFiddle](http://jsfiddle.net/) - Collaborate and a playground for code segments
@@ -178,9 +258,7 @@ Now that you've read the quick primer, some great resources for *tutorial-style*
 
 [intermediatejs]: JavaScript-Intermediate
 [eloquentjs]: http://eloquentjavascript.net/
-[codeschool]: voice
 [dynamictype]: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types#Data_type_conversion
-[hoisting]: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types#Variable_hoisting
 [JSON]: https://developer.mozilla.org/en-US/docs/Glossary/JSON
 [data_structures]: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Data_structures
 [mdn-reference]: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference
@@ -190,5 +268,12 @@ Now that you've read the quick primer, some great resources for *tutorial-style*
 [mdn-grammar]: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types
 [mdn-equality]: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Equality_comparisons_and_sameness
 [mdn-operators]: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators
+[mdn-objectis]: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/is
+[mdn-closures]: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Closures
+[mdn-loops]: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Loops_and_iteration
+[mdn-expressions]: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Expressions_and_Operators
+[mdn-forin]: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Loops_and_iteration#for...in_statement
+[mdn-forof]: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Loops_and_iteration#for...of_statement
+[mdn-symboliterator]: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Symbol/iterator
 [eloquentfn]: http://eloquentjavascript.net/03_functions.html#h_D2Yui+mx6D
 [eloquent-grammar]: http://eloquentjavascript.net/01_values.html
