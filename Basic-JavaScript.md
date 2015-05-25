@@ -92,7 +92,7 @@ Any other values missed here will evaluate to `true`.
 
 ### Iteratives
 
-#### for...in statement
+#### `for...in` statement
 
 ```JavaScript
 for (variable in object) {
@@ -102,7 +102,7 @@ for (variable in object) {
 
 **For** every property **in** an **object** what is the **key**. An in-depth available in the [MDN reference][mdn-forin].
 
-#### for...of statement
+#### `for...of` statement
 
 *Available in ECMAScript 6*
 
