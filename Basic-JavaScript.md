@@ -62,7 +62,7 @@ Phew. Now that you have some exposure, you can read through the [MDN Guide for G
 
 ## Loops, Expressions, & Conditionals
 
-For the most part loops, expressions, and conditionals remain similar to other languages. See the MDN references([loops][mdn-loops] & [expressions][mdn-expressions]) for a full overview.
+For the most part loops, expressions, and conditionals remain similar to other languages. See the MDN references ([loops][mdn-loops] & [expressions][mdn-expressions]) for a full overview.
 
 ### Truthy and Falsy Values
 
