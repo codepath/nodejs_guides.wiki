@@ -194,17 +194,21 @@ let myPersona =
     },
     // Supports non-primitives beside Object/Array
     weaknesses: new Error('No weaknesses!'),
-    upAwesomeness(levelup) {                        // Object method shorthand
-        this.awesomeness += levelup                 // "this" keyword refers to myPersona
+    // Object method shorthand
+    upAwesomeness(levelup) {
+        // "this" keyword refers to myPersona
+        this.awesomeness += levelup
     },
     keys() {
-        return Object.keys(this)                    // lists myPersona's enumerable keys
+        // lists myPersona's enumerable keys
+        return Object.keys(this)
     }
 }
 
-console.log(myPersona.keys())           // ["name", "skills", "awesomeness", "alternatePersona", "weaknesses", "upAwesomeness", "keys"]
+console.log(myPersona.keys())
+// ["name", "skills", "awesomeness", "alternatePersona", "weaknesses", "upAwesomeness", "keys"]
 myPersona.upAwesomeness(2)
-console.log(myPersona.awesomeness)      // Logs "11" to stdout
+console.log(myPersona.awesomeness) // "11"
 ```
 
 As you can see above an `Object` in JavaScript has the ability to *perform actions through function properties (or methods)*, whereas methods or functions are unsupported in JSON.
