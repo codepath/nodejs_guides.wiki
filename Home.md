@@ -71,7 +71,7 @@ Read about our [mission to change the way engineers learn new technologies](http
 	* [A Very Large Collection](http://jsbooks.revolunet.com) (includes most of the books below)
 	* [Eloquent JavaScript](http://eloquentjavascript.net) by Marijn Haverbeke (Basic/Intermediate)
 	* [JavaScript Allonge](https://leanpub.com/javascript-allonge/read) by Reg "Raganwald" Braithwaite (Basic/Intermediate)
-	* [You Don't Know JS](https://github.com/getify/You-Dont-Know-JS/blob/master/README.md#you-dont-know-js-book-series) by Kyle Simpson (Intermediate)
+	* [You Don't Know JS](https://github.com/getify/You-Dont-Know-JS/) by Kyle Simpson (Intermediate)
 	* [Advanced JavaScript Fundamentals](http://blog.buymeasoda.com/advanced-javascript-fundamentals/) by Ian Hill (Advanced)
 * Primers:
 	* [JavaScript Garden](http://bonsaiden.github.io/JavaScript-Garden/) (Basic)
