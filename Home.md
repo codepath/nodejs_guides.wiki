@@ -93,3 +93,4 @@ Add your name to the list if you've made a contribution.
 ### Contributors
 
 * [Adam Crabtree](https://github.com/CrabDude)
+* [Peter Svetlichny](https://github.com/psvet)
