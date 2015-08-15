@@ -12,7 +12,7 @@ Officially, it's pronounced "node dot js", but you may get some skew glances whe
 
 ### Which Version?
 
-Typically you'll use latest node.js stable. However, at this moment in time, io.js is recommended since it is cross-compatible with node.js and comes with a much newer version of V8.
+Typically you'll use the latest [node.js stable branch](https://nodejs.org/download/). However, even though io.js and node.js have reconciled going forward, they have not merged back just yet. Therefore, io.js is recommended since it is (mostly) cross-compatible with node.js, comes with a much newer version of V8 and will be the codebase that will become node.js officially in the near future.
 
 **A Note on Semver:**
 
@@ -25,7 +25,7 @@ Io.js follows a strict semver versioning scheme.
 
 **Node.js Versioning:**
 
-Since semver explicitly defines no rules for 0.\*.\* releases, node.js versioning is technically semver compatible. It's unclear whether node.js will switch to strict semver after the 1.0.0 release. For 0.\*.\* releases, node.js follows an even/odd versioning scheme; Odd minor numbers (e.g., 0.9, 0.11) are used for unstable branch development, while even minor numbers (e.g., 0.10, 0.12) are used for stable branch development. Stable branch patch versions are backwards compatible, while unstable patch versions are often breaking. Stable branch versions are always recommended for production use.
+Node.js is still technically pre-1.0. Since Io.js will become the new node.js codebase, it will be strictly semver compatible for 1.0+ (See [Io.js 4.0 is the new node.js 1.0](https://medium.com/node-js-javascript/4-0-is-the-new-1-0-386597a3436d)). That said, for 0.\*.\* releases, node.js follows an even/odd versioning scheme; Odd minor numbers (e.g., 0.9, 0.11) are used for unstable branch development, while even minor numbers (e.g., 0.10, 0.12) are used for stable branch development. Stable branch patch versions are backwards compatible, while unstable patch versions are often breaking. Stable branch versions are always recommended for production use.
 
 ### Recommended Installation Path:
 
@@ -40,13 +40,13 @@ nvm alias default iojs    # Set io.js to load on every session
 
 ### Alternative Installation Paths:
 
-[Latest node.js](https://nodejs.org)
+[Download from nodejs.org](node.js stable branch](https://nodejs.org/download/)
 
-[Latest io.js](https://iojs.org/en/index.html)
+[Download from iojs.org](https://iojs.org/en/index.html)
 
 ## Verify npm Install
 
-*Note:* Throughout this setup we'll be using `-g` to install packages. For an explanation, see [global vs installed packages](http://blog.nodejs.org/2011/03/23/npm-1-0-global-vs-local-installation). (*Summary:* `-g` packages can be used in your shell, local packages can be `require`d)
+*Note:* Throughout this setup we'll be using `-g` to install packages. For an explanation, see [global vs installed packages](http://blog.nodejs.org/2011/03/23/npm-1-0-global-vs-local-installation). (*Summary:* `-g` packages are executable in the terminal, local packages can be loaded programmatically with `require()`)
 
 ```bash
 # npm is updated more frequently than node
@@ -54,8 +54,8 @@ nvm alias default iojs    # Set io.js to load on every session
 npm install -g npm@latest    
 
 # If that fails for permission reasons, you have 2 options:
-# Option 1: chown the install directory
-sudo chown -R $(whoami) /usr/local
+# Option 1: chown the install directory e.g. /usr/local
+sudo chown -R $(whoami) `npm config get prefix`
 
 # Option 2, Step 1: Set the npm install path to a custom directory
 mkdir ~/.npmprefix && npm config set prefix ~/.npmprefix
@@ -63,13 +63,13 @@ mkdir ~/.npmprefix && npm config set prefix ~/.npmprefix
 # Option 2, Step 2a: Persist the custom npm install directory
 npmpath='export PATH=`npm config get prefix`/bin:$PATH'
 
-# Option 2, Step 2b: 
+# Option 2, Step 2b: Add to your executable path
 # OSX
 echo $npmpath >> ~/.bash_profile && source ~/.bash_profile
 # Linux
 echo $npmpath >> ~/.bashrc && source ~/.bashrc
 ```
-See here [`sudo`](https://docs.npmjs.com/getting-started/fixing-npm-permissions) on using with npm.
+See the [npm documentation on fixing permissions](https://docs.npmjs.com/getting-started/fixing-npm-permissions) for a more comprehensive explanation of the above.
 
 ## Install the Babel ESNext Transpiler
 
@@ -77,9 +77,12 @@ The new JavaScript language features in [ESNext](https://babeljs.io/docs/learn-e
 
 ```bash
 npm install -g babel                                 # Install Babel
+
 # Alias babel-node to bode with strict and experimental turned on
 bodealias="alias bode='babel-node --optional strict --stage 1 -- '"
+
 echo $bodealias >> ~/.bash_profile                   # Persist alias
+
 bode                                                 # Use ESNext today
 >
 ```
@@ -94,7 +97,7 @@ npm install -g eslint
 
 Typically, we won't run eslint directly. Instead, we will will depend on IDE or text editor integration. 
 
-For ESLint configuration, we'll expect a .eslintrc file to exist at the root of our project (`SublimeLinter-contrib-eslint` will also pick it up from `~/.eslintrc`). We recommended the following [.eslintrc](https://github.com/codepath/nodejs_guides/blob/master/.eslintrc): 
+For ESLint configuration, we'll expect an `.eslintrc` file to exist at the root of our project (`SublimeLinter-contrib-eslint` will also pick it up from `~/.eslintrc`). We recommended the following [.eslintrc](https://github.com/codepath/nodejs_guides/blob/master/.eslintrc): 
 
 ```json
 {
@@ -146,32 +149,41 @@ We'll frequently use  `nodemon` to create a server daemon to watch our project f
   echo $bodemonalias >> ~/.bash_profile                # Persist alias
   bodemon somefile.js
   ```
+  
+**Note:** Get familiar with the `bode` and `bodemon` aliases, as we'll be using them frequently throughout the course.
 
 ## Install an Editor
 
-### Recommended: Sublime Text
+### Recommended: JetBrains IntelliJ or WebStorm (IDEs)
+
+* [JetBrains WebStorm](https://www.jetbrains.com/webstorm/) ($50 after trial) ([Features](https://www.jetbrains.com/webstorm/features/#nodejs), [Configuration](https://www.jetbrains.com/idea/help/running-and-debugging-node-js.html))
+* [JetBrains IntelliJ](https://www.jetbrains.com/idea) ($199 after trial) ([Features](https://www.jetbrains.com/idea/features/nodejs.html), [Configuration](https://www.jetbrains.com/idea/help/running-and-debugging-node-js.html))
+
+    For setup, JetBrains has excellent documentation. Google is your friend: [WebStorm](https://www.google.com/search?client=safari&rls=en&q=setting+up+webstorm+node.js&ie=UTF-8&oe=UTF-8#q=webstorm+node.js), [IntelliJ](https://www.google.com/search?client=safari&rls=en&q=setting+up+webstorm+node.js&ie=UTF-8&oe=UTF-8#q=intellij+node.js)
+
+    **Note:** Most large software companies that use Java make licenses available to employees. Please check with your manager.
+
+### Free-ish Alternative: Sublime Text (Text Editor)
 
 Sublime Text setup steps:
 
-1. [Sublime Text 3](http://www.sublimetext.com/3)
-2. [Sublime Package Control](https://packagecontrol.io/installation)
-3. [SublimeLinter](https://github.com/SublimeLinter/SublimeLinter3)
-4. [SublimeLinter-contrib-eslint](https://github.com/roadhump/SublimeLinter-eslint)
-5. [babel-eslint](https://github.com/babel/babel-eslint)
+1. Download [Sublime Text 3](http://www.sublimetext.com/3)
+2. Install [Sublime Package Control](https://packagecontrol.io/installation)
+3. Install the following Sublime packages:
+    - [SublimeLinter](https://github.com/SublimeLinter/SublimeLinter3)
+    - [SublimeLinter-contrib-eslint](https://github.com/roadhump/SublimeLinter-eslint)
+    - [Sublime Babel](https://github.com/babel/babel-sublime)    
+
+    *Note: For instruction on how to install packages, see the Sublime Package Control [Basic Functionality Documentation](https://packagecontrol.io/docs/usage)*
+5. Instal the global npm [babel-eslint](https://github.com/babel/babel-eslint) package
 
     ```bash
     # You likely have eslint & babel installed from before
     npm install -g eslint babel babel-eslint
     ```
-6. [Sublime Babel](https://github.com/babel/babel-sublime)
 
-### IDE Alternatives (in order)
+### Honorable metions
 
-* [Visual Studios Code](https://code.visualstudio.com) (Free)
-* [Jetbrains WebStorm](https://www.jetbrains.com/webstorm/) ($50 after trial) ([Features](https://www.jetbrains.com/webstorm/features/#nodejs), [Configuration](https://www.jetbrains.com/idea/help/running-and-debugging-node-js.html))
-* [Jetbrains IntelliJ](https://www.jetbrains.com/idea) ($199 after trial) ([Features](https://www.jetbrains.com/idea/features/nodejs.html), [Configuration](https://www.jetbrains.com/idea/help/running-and-debugging-node-js.html))
-* [Nodeclipse](http://www.nodeclipse.org) (Free)
-
-### Text Editor Alternatives
-
-* [Atom](https://atom.io) (Free) - Github's Hackable Editor
+* [Visual Studios Code](https://code.visualstudio.com) (IDE, Free)
+* [Nodeclipse](http://www.nodeclipse.org) (IDE, Free)
+* [Atom](https://atom.io) (Text Editor, Free) - Github's Hackable Editor
