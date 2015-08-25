@@ -38,9 +38,11 @@ nvm install iojs          # Install latest io.js
 nvm alias default iojs    # Set io.js to load on every session
 ```
 
+Alternatively, on OSX install `nvm` through homebrew[[1](http://blog.modulus.io/install-nodejs-and-iojs-together-safely), [2](http://nothingtodisplay.org/setting-up-nvm-node-npm-on-os-x-mavericks/)].
+
 ### Alternative Installation Paths:
 
-[Download from nodejs.org](node.js stable branch](https://nodejs.org/download/)
+[Download from nodejs.org's node.js stable branch](https://nodejs.org/download/)
 
 [Download from iojs.org](https://iojs.org/en/index.html)
 
