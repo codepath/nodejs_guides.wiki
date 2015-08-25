@@ -19,12 +19,9 @@ Read about our [mission to change the way engineers learn new technologies](http
 
 * [[Basic JavaScript|Basic JavaScript]]
 * [[Intermediate JavaScript|Intermediate JavaScript]]
-* [[Node.js Basics|Nodejs Basics]]
 
-## Server Structure
-
-* [[Server Project Basics]]
-* [[Server Architecture]]
+<!--* TODO: [[Node.js Basics|Nodejs Basics]]-->
+<!--TODO: ## Server Structure * [[Server Project Basics]] * [[Server Architecture]] -->
 
 # Great External Resources
 
