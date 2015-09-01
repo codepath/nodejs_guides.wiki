@@ -65,7 +65,11 @@ Coming soon...
 
 # Long Stack Traces
 
-Use the [`longjohn`](https://www.npmjs.com/package/longjohn) module.
+Use the [`trycatch`](https://www.npmjs.com/package/longjohn) module:
+
+```node
+require('trycatch').configure({'long-stack-traces': true})
+```
 
 # References
 
