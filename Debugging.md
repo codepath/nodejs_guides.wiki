@@ -43,32 +43,82 @@ async ()=>{
 
 ## `.catch(err =>{})`
 
-When calling async functions, be certain to use `.catch()` if you're not calling await on them.
+By default, a `Promise` catches errors and fails silently unless you `await` the `Promise` or add `.catch((err) => {})`:
 
-Example 1 (No need to use `.catch()`:
+Example:
 
 ```node
-// No need for .catch() because rejected promises will throw on await
-await asyncFn()
+// USE CATCH HERE
+main().catch(e => console.log(e.stack)
+
+async function main() {
+    // NOT HERE (awaiting on rejected promises throws)
+    await myAsync()
+}
 ```
 
-Example 2 (Use `.catch()`:
+*Note: `.catch((err) => {})` will typically only be necessary in the main/bootstrap file*
+
+## `uncaughtException` and `unhandledRejection`
+
+**IMPORTANT: These 2 event handlers should be added at the beginning of every new project.**
+
+Node provides 2 events on `process` for dealing with uncaught exceptions and unhandled `Promise` rejections that would otherwise fail silently:
 
 ```node
-// Use .catch() because async functions catch their errors
-asyncFn()
-.catch(e => console.log(e.stack))
+process.on('uncaughtException', function(err) {
+    console.log('uncaughtException: \n\n', err.stack)
+    // IMPORTANT: Exit the process (optionally, soft exit)
+    process.exit()
+})
+
+process.on('unhandledRejection', (err, rejectedPromise) => {
+    console.log('unhandledRejection: \n\n', err.stack)
+})
 ```
-# `node-inspector` (with Babel)
 
-Coming soon...
+See [here](https://nodejs.org/api/domain.html#domain_warning_don_t_ignore_errors), for details on why you should exit the process on `uncaughtException`.
 
-# Long Stack Traces
+## [`trycatch`](https://github.com/crabdude/trycatch), long-stack-traces and `uncaughtApplicationException`
 
-Use the [`trycatch`](https://www.npmjs.com/package/longjohn) module:
+[`trycatch`](https://github.com/crabdude/trycatch) provides 3 invaluable pieces of functionality:
+
+1. Wraps all non-core code in a `try/catch` to eliminate the need to `process.exit()` when errors originate in non-core code (99% of `uncaughtExceptions`). See the example below for how to use `uncaughtApplicationException`.
+2. Optional long-stack-traces. (Not recommended for production due to performance overhead)
+3. Asynchronous error catching via the `trycatch` function.
 
 ```node
-require('trycatch').configure({'long-stack-traces': true})
+let trycatch = require('trycatch').configure({'long-stack-traces': true})
+
+process.on('uncaughtApplicationException', function(err) {
+    console.log('uncaughtApplicationException: \n\n', err.stack)
+})
+
+trycatch(()=> {
+    setImmediate(() => {
+        throw new Error("Can't catch me! I'm asynchronous!")
+    })
+}, (err) => {
+    console.log('Oh yes I can!\n', err.stack)
+})
+```
+
+# Debuggers
+
+## [`node-inspector`](https://github.com/node-inspector/node-inspector), [`babel-node-inspector`](https://github.com/crabdude/babel-node-debug) and `node-debug`
+
+Since node is built on Google Chrome's V8 JavaScript VM, Chrome Developer Tools can be utilized to live debug node code:
+
+```node
+# Install babel-node-debug
+npm install -g babel-node-debug
+
+# Debug node code
+bode-debug path/to/index.js
+
+# Or use node-inspector directly without babel
+npm install -g node-inspector
+node-debug path/to/index.js
 ```
 
 # References
