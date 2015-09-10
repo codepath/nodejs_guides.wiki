@@ -161,7 +161,7 @@ We'll frequently use  `nodemon` to create a server daemon to watch our project f
 * [JetBrains WebStorm](https://www.jetbrains.com/webstorm/) ($50 after trial) ([Features](https://www.jetbrains.com/webstorm/features/#nodejs), [Configuration](https://www.jetbrains.com/idea/help/running-and-debugging-node-js.html))
 * [JetBrains IntelliJ](https://www.jetbrains.com/idea) ($199 after trial) ([Features](https://www.jetbrains.com/idea/features/nodejs.html), [Configuration](https://www.jetbrains.com/idea/help/running-and-debugging-node-js.html))
 
-    For setup, JetBrains has excellent documentation. Google is your friend: [WebStorm](https://www.google.com/search?client=safari&rls=en&q=setting+up+webstorm+node.js&ie=UTF-8&oe=UTF-8#q=webstorm+node.js), [IntelliJ](https://www.google.com/search?client=safari&rls=en&q=setting+up+webstorm+node.js&ie=UTF-8&oe=UTF-8#q=intellij+node.js)
+    Follow the [Setup Guide](http://guides.codepath.com/nodejs/Editors:-WebStorm-&--IntelliJ) to add node.js code completion and in-editor running and step-debugging. JetBrains also has excellent documentation. Google is your friend: [WebStorm](https://www.google.com/search?q=webstorm+node.js), [IntelliJ](https://www.google.com/search?q=intellij+node.js)
 
     **Note:** Most large software companies that use Java make licenses available to employees. Please check with your manager.
 
