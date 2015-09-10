@@ -1,3 +1,5 @@
+## Setting up WebStorm or IntelliJ for use with node.js
+
 Following the below steps will give you the following features:
 
 1. Code completion recommendations
