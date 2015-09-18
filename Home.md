@@ -27,6 +27,9 @@ Read about our [mission to change the way engineers learn new technologies](http
 
 **Node.js:**
 
+- Getting Started:
+	- [Udemy's Node.js Tutorial](https://blog.udemy.com/node-js-tutorial/)
+	-  [Introduction to npm](http://howtonode.org/introduction-to-npm) (Basic)
 * Documentation:
 	* The official [Node.js API Documentation](https://nodejs.org/api/all.html)
 	* The official [NPM API Documentation](https://docs.npmjs.com)
@@ -47,7 +50,6 @@ Read about our [mission to change the way engineers learn new technologies](http
 	* [EventEmitter](http://code.tutsplus.com/tutorials/using-nodes-event-module--net-35941) by Andrew Burgess (Basic)
 	* [module.exports](http://openmymind.net/2012/2/3/Node-Require-and-Exports/) by Karl Seguin
 	* [Promises in Node.js with Q](https://strongloop.com/strongblog/promises-in-node-js-with-q-an-alternative-to-callbacks/)
-	* [Introduction to npm](http://howtonode.org/introduction-to-npm) (Basic)
 	* [NPM tricks](http://www.devthought.com/2012/02/17/npm-tricks/) (Basic)
 	* [Debugging with Node-Inspector](https://strongloop.com/strongblog/announcing-a-new-and-improved-node-js-debugger/) (Basic)
 	* [Strange World of Node.js Design Patterns](http://www.mariocasciaro.me/the-strange-world-of-node-js-design-patterns)
