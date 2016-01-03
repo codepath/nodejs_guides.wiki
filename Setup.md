@@ -81,7 +81,7 @@ The new JavaScript language features in [ESNext](https://babeljs.io/docs/learn-e
 npm install -g babel@5                                 # Install Babel
 
 # Alias babel-node to bode with strict and experimental turned on
-bodealias="alias bode='babel-node --optional strict --stage 1 -- '"
+bodealias="alias bode='babel-node'"
 
 echo $bodealias >> ~/.bash_profile                   # Persist alias
 
