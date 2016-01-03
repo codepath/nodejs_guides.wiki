@@ -56,6 +56,8 @@ Read about our [mission to change the way engineers learn new technologies](http
 	* [Top 10 Mistakes Node.js Developers Make](https://www.airpair.com/node.js/posts/top-10-mistakes-node-developers-make)
 
 * Videos:
+	* [StrongLoop's Excellent Collection](https://strongloop.com/node-js/videos/)
+	* [NodeSource's Excellent Collection](https://nodesource.com/resources)
 	* [Debugging node.js with node-inspector](https://www.youtube.com/watch?v=03qGA-GJXjI) (Basic)
 * Podcasts:
 	* [NodeUp](http://nodeup.com)
