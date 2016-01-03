@@ -435,6 +435,9 @@ let promise = bluebird.coroutine(function *() {
 
 *Note:* In order of recommendation
 
+## Guides
+- [How Do Promises Work?](http://robotlolita.me/2015/11/15/how-do-promises-work.html)
+
 ## Videos
 - [Redemption from Callback Hell](https://www.youtube.com/watch?v=hf1T_AONQJU&feature=youtu.be)
 - [The Evolution of JavaScript by Jafar Husain from Netflix](https://youtube.com/watch?v=DqMFX91ToLw)
