@@ -78,7 +78,7 @@ See the [npm documentation on fixing permissions](https://docs.npmjs.com/getting
 The new JavaScript language features in [ESNext](https://babeljs.io/docs/learn-es6/) will eventually make it into V8, on which node.js and io.js run. Rather than wait for V8 to support ESNext, we'll use [Babel](https://babeljs.io/docs/using-babel/) to [transpile](http://en.wikipedia.org/wiki/Source-to-source_compiler) ESNext code into a JavaScript version currently supported by node.js and io.js.
 
 ```bash
-npm install -g babel                                 # Install Babel
+npm install -g babel@5                                 # Install Babel
 
 # Alias babel-node to bode with strict and experimental turned on
 bodealias="alias bode='babel-node --optional strict --stage 1 -- '"
