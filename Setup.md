@@ -182,3 +182,18 @@ Sublime Text setup steps:
 * [Visual Studios Code](https://code.visualstudio.com) (IDE, Free)
 * [Nodeclipse](http://www.nodeclipse.org) (IDE, Free)
 * [Atom](https://atom.io) (Text Editor, Free) - Github's Hackable Editor
+
+## Windows
+
+There are some windows specific issues you may encounter. The following additional Windows-only setup steps will help you avoid them.
+
+### ANSI escape codes
+
+`cmd.exe`'s lack of support for ANSI escape codes (text coloring in the terminal). Since `babel-node` uses these by default, and does not have an easy way to turn them off, we'll need to add ANSI support to make our `babel-node` errors readable:
+
+![ANSI Encoding Errors](http://i.imgur.com/CU8wtR6.png)
+
+0. Install [`ansicon`](https://github.com/adoxa/ansicon#installation)  
+0. Place `ansicon/x86/` or `ansicon/x64/` on your `PATH`
+0. Start a `cmd.exe` by running the `ansicon` exe that you added to your path in the previous step.
+0. If you are using `git-bash`, you will need to start your `git-bash` session from your `ansicon` terminal by executing `git-bash-directory/sh.exe --login -i`.
