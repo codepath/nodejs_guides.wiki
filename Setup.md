@@ -12,7 +12,7 @@ Officially, it's pronounced "node dot js", but you may get some skew glances whe
 
 ### Which Version?
 
-Typically you'll use the latest [node.js stable branch](https://nodejs.org/download/). For versions >= 1.0, Node.js is strictly semver compatible.
+Typically you'll use the latest [node.js stable branch](https://nodejs.org/download/) because it comes with the newest version of V8.
 
 **A Note on Semver:**
 
@@ -22,15 +22,15 @@ Typically you'll use the latest [node.js stable branch](https://nodejs.org/downl
 
 0.\*.\* releases of node.js follows an even/odd versioning scheme; Odd minor numbers (e.g., 0.9, 0.11) are used for unstable branch development, while even minor numbers (e.g., 0.10, 0.12) are used for stable branch development. Stable branch patch versions are backwards compatible, while unstable patch versions are often breaking. Stable branch versions are always recommended for production use.
 
-### Recommended Installation Path:
+### Recommended Installation Path: `nvm`
 
-[NVM](https://github.com/creationix/nvm) supports nearly every version of node.js and io.js, and enables both quick transitions between versions and switching on a session basis.
+[NVM](https://github.com/creationix/nvm) supports nearly every version of node.js and enables both quick transitions between versions and switching on a session basis.
 
 ```bash
 # Install nvm
 curl https://raw.githubusercontent.com/creationix/nvm/v0.24.1/install.sh | bash
-nvm install latest          # Install latest node.js
-nvm alias default latest    # Set this version to load on every session
+nvm install stable          # Install latest stable version
+nvm alias default stable    # Set as version to load by default in the future
 ```
 
 Alternatively, on OSX install `nvm` through homebrew[[1](http://blog.modulus.io/install-nodejs-and-iojs-together-safely), [2](http://nothingtodisplay.org/setting-up-nvm-node-npm-on-os-x-mavericks/)].
@@ -38,6 +38,18 @@ Alternatively, on OSX install `nvm` through homebrew[[1](http://blog.modulus.io/
 ### Alternative Installation Paths:
 
 [Download from nodejs.org's node.js stable branch](https://nodejs.org/download/)
+
+## Turn on ESNext features
+
+"ESNext" is an umbrella term used to refer to the slate of new features that are rapidly being added to the JavaScript language. Currently, many are supported by V8, though some are behind a V8 runtime flag.
+
+Create an alias for node with the desired V8 flags:
+
+```bash
+nodealias="alias node='node --harmony --use-strict --harmony_destructuring --harmony_default_parameters '"
+echo $nodealias >> ~/.bash_profile                 # Persist alias
+source ~/.bash_profile                             # Load in current shell
+```
 
 ## Verify npm Install
 
@@ -66,28 +78,12 @@ echo $npmpath >> ~/.bashrc && source ~/.bashrc
 ```
 See the [npm documentation on fixing permissions](https://docs.npmjs.com/getting-started/fixing-npm-permissions) for a more comprehensive explanation of the above.
 
-## Install the Babel ESNext Transpiler
-
-The new JavaScript language features in [ESNext](https://babeljs.io/docs/learn-es6/) will eventually make it into V8, on which node.js and io.js run. Rather than wait for V8 to support ESNext, we'll use [Babel](https://babeljs.io/docs/using-babel/) to [transpile](http://en.wikipedia.org/wiki/Source-to-source_compiler) ESNext code into a JavaScript version currently supported by node.js and io.js.
-
-```bash
-npm install -g babel@5                                 # Install Babel
-
-# Alias babel-node to bode with strict and experimental turned on
-bodealias="alias bode='babel-node'"
-
-echo $bodealias >> ~/.bash_profile                   # Persist alias
-
-bode                                                 # Use ESNext today
->
-```
-
 ## Install ESLint
 
 To avoid common mistakes, we'll use [eslint](http://eslint.org/docs/rules/) to lint our code throughout development.
 
 ```bash
-npm install -g eslint
+npm install -g eslint@1.x babel-eslint
 ```
 
 Typically, we won't run eslint directly. Instead, we will will depend on IDE or text editor integration. 
@@ -132,20 +128,10 @@ We'll frequently use  `nodemon` to create a server daemon to watch our project f
 2. Use nodemon to start your server:
 
   ```bash
-  nodemon --exec babel-node -- -- index.js --foo=bar
+  nodemon -- index.js --foo=bar
   ```
 
-  *Note:* The first `--` is to separate `nodemon` arguments from `babel-node` arguments. The second is to separate `babel-node` arguments from `node` arguments.
-
-3. Create bodemon alias:
-
-  ```
-  bodemonalias="alias bodemon='nodemon --exec babel-node -- --optional strict --stage 1 -- '"
-  echo $bodemonalias >> ~/.bash_profile                # Persist alias
-  bodemon somefile.js
-  ```
-  
-**Note:** Get familiar with the `bode` and `bodemon` aliases, as we'll be using them frequently throughout the course.
+  *Note:* The `--` is to separate `nodemon` arguments from `node` arguments for our application.
 
 ## Install an Editor
 
@@ -156,7 +142,17 @@ We'll frequently use  `nodemon` to create a server daemon to watch our project f
 
     Follow the [Setup Guide](http://guides.codepath.com/nodejs/Editors:-WebStorm-&--IntelliJ) to add node.js code completion and in-editor running and step-debugging. JetBrains also has excellent documentation. Google is your friend: [WebStorm](https://www.google.com/search?q=webstorm+node.js), [IntelliJ](https://www.google.com/search?q=intellij+node.js)
 
-    **Note:** Most large software companies that use Java make licenses available to employees. Please check with your manager.
+To use `nvm`, `bode` and `bodemon` with IDEs, you'll need to create executables instead of aliases:
+
+```bash
+# Create a consistent location for node, npm, bode and bodemon
+mkdir ~/bin
+echo 'exec node "$@"' > ~/bin/node
+echo 'exec npm "$@"' > ~/bin/npm
+echo 'exec bode "$@"' > ~/bin/bode                # If you're using Babel
+echo 'exec bodemon "$@"' > ~/bin/bodemon          # If you're using Babel
+chmod -R +x ~/bin/
+```
 
 ### Free-ish Alternative: Sublime Text (Text Editor)
 
@@ -173,7 +169,7 @@ Sublime Text setup steps:
 5. Instal the global npm [babel-eslint](https://github.com/babel/babel-eslint) package
 
     ```bash
-    # You likely have eslint & babel installed from before
+    # You likely have some of these installed already
     npm install -g eslint babel babel-eslint
     ```
 
@@ -197,3 +193,30 @@ There are some windows specific issues you may encounter. The following addition
 0. Place `ansicon/x86/` or `ansicon/x64/` on your `PATH`
 0. Start a `cmd.exe` by running the `ansicon` exe that you added to your path in the previous step.
 0. If you are using `git-bash`, you will need to start your `git-bash` session from your `ansicon` terminal by executing `git-bash-directory/sh.exe --login -i`.
+
+## *Optional* Advanced Setup
+
+### Install the Babel ESNext Transpiler
+
+The new JavaScript language features in [ESNext](https://babeljs.io/docs/learn-es6/) will eventually make it into V8, on which node.js runs. Rather than wait for V8 to support ESNext, we can use [Babel](https://babeljs.io/docs/using-babel/) to [transpile](http://en.wikipedia.org/wiki/Source-to-source_compiler) ESNext code into a JavaScript version currently supported by node.js.
+
+1. Install `babel` and create the `:
+
+    ```bash
+    npm install -g babel babel-cli                     # Install Babel
+    bodealias="alias bode='babel-node -- '"            # Alias babel-node to bode
+    echo $bodealias >> ~/.bash_profile                 # Persist alias
+    source ~/.bash_profile                             # Load in current shell
+    bode                                               # Use ESNext today
+    >
+    ```
+
+1. Create the `bodemon` alias (`babel` + `nodemon`):
+
+  ```
+  bodemonalias="alias bodemon='nodemon --exec babel-node -- -- '"
+  echo $bodemonalias >> ~/.bash_profile                # Persist alias
+  bodemon somefile.js
+  ```
+  
+**Note:** Get familiar with the `bode` and `bodemon` aliases and use them in place of `node` and `nodemon` throughout the course.
