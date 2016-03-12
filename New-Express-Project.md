@@ -114,7 +114,7 @@ This is utilizing the Jade view rendering engine to populate the information abo
 If you've followed the [Setup guide][setup], then launch your app this way:
 
 ```bash    
-bodemon ./bin/www
+nodemon ./bin/www
 ```
 
 You should see your app in the browser at http://localhost:3000/
