@@ -372,24 +372,30 @@ You may not find yourself in all of these scenarios, but they're here for refere
 ## Async -> Promise
 
 ```node
+// Scenario 1: Named function
+async function foo() {
+  // logic
+}
+promise = foo()
+
+// Scenario 2: Lambda
 promise = async ()=>{
-  // some logic
+  // logic
 }()
 ```
 
 ## Promise -> Async
 
 ```node
-async ()=> {
-  // code the generates a promise
-  return await promise
+async fooAsync() {
+  return await fooPromiseReturning()
 }
 ```
 ## Async -> Callback
-Using `bluebird-nodeify`:
+Using [`bluebird-nodeify`](https://www.npmjs.com/package/bluebird-nodeify):
 
 ```node
-async function asyncFn() {
+async function fnAsync() {
   // some logic
 }
 nodeify(asyncFn(), callback)
@@ -399,26 +405,27 @@ Using `songbird`:
 
 ```node
 async function asyncFn() {
+  // Callback -> Promise
   return await fs.promise.readFile(...)
 }
 ```
 
 ## Promise -> Callback
-Using `bluebird-nodeify`:
+Using [`bluebird-nodeify`](https://www.npmjs.com/package/bluebird-nodeify):
 
 ```node
 nodeify(promise, callback)
 ```
 
 ## Callback -> Promise
-Using `songbird`:
+Using [`songbird`](https://www.npmjs.com/package/songbird):
 
 ```node
 promise = fs.promise.readFile(...)
 ```
 
-## Generators
-You can use `async/await` semantics in node.js today without `babel` by using `yield` and async [Generator Functions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/function*) (available in v0.12) in combination with APIs like [`bluebird.coroutine`](https://github.com/petkaantonov/bluebird/blob/master/API.md#promisecoroutinegeneratorfunction-generatorfunction---function):
+## Async Generators
+You can use `async/await` semantics in node.js today without `babel` by using `yield` and "async" [Generator Functions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/function*) (available in v0.12) in combination with APIs like [`bluebird.coroutine`](https://github.com/petkaantonov/bluebird/blob/master/API.md#promisecoroutinegeneratorfunction-generatorfunction---function) or [`co`](https://www.npmjs.com/package/co) and `co.wrap(function*(){...})`:
 
 ```bash
 $ # Turn on generator support
@@ -426,7 +433,16 @@ $ node --harmony --use-strict file-that-uses-generators.js
 ```
 
 ```node
-let promise = bluebird.coroutine(function *() {
+// Scenario 1: Reusable function*
+let fnAsync = co.wrap(function *() {
+  // yield on promises like async/await
+  let files = yield fs.promise.readdir(__dirname)
+})
+let promise = fnAsync()
+
+// Scenario 2: Lambda
+let promise = co(function *() {
+  // yield on promises like async/await
   let files = yield fs.promise.readdir(__dirname)
 })
 ```
@@ -446,9 +462,13 @@ let promise = bluebird.coroutine(function *() {
 ## Workshoppers
 - [`promise-it-wont-hurt`](http://nodeschool.io/#promise-it-wont-hurt) - `Promise` API workshopper
 - [`learn-generators`](http://nodeschool.io/#learn-generators) - Async generators are an ES6 hack for writing ES7 `async` functions (will teach `async/await` but with `function*/yield` instead)
+- [`async-you`](http://nodeschool.io/#async-you) - Guide to using the most popular callback control-flow library, [`async`](http://npmjs.com/package/async)
 
 ## Blogs
+- [Guide to `asyncawait`](https://github.com/yortus/asyncawait) - Callback heaven with async/await 
 - [HTML5Rocks Promises Tutorial](http://www.html5rocks.com/en/tutorials/es6/promises/)
+- [The Long Road to `async/await` in JavaScript](https://thomashunter.name/blog/the-long-road-to-asyncawait-in-javascript/)
+- [`async/await`: The Hero JavaScript Deserved](https://www.twilio.com/blog/2015/10/asyncawait-the-hero-javascript-deserved.html)
 - [Taming the Async Beast with ES7](http://pouchdb.com/2015/03/05/taming-the-async-beast-with-es7.html)
 - [We have a Problem with Promises](http://pouchdb.com/2015/05/18/we-have-a-problem-with-promises.html) - Common `Promise` mistakes explained
 - [You're Missing the Point of Promises](https://gist.github.com/domenic/3889970)
