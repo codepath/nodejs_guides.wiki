@@ -125,22 +125,40 @@ We'll configure `eslint` with an `.eslintrc` file at the root of our project and
 }
 ```
 
-## Install the nodemon daemon
+## Install the `nodemon` daemon & `npm-do` helper script
 
 We'll frequently use  `nodemon` to create a server daemon to watch our project files and auto-restart on changes and crashes.
 
-1. Install nodemon:
+1. [`nodemon`](https://www.npmjs.com/package/nodemon)
+    1. Install `nodemon`:
+    
+      ```bash
+      npm install -g nodemon
+      ```
+    2. Use `nodemon` to start your server:
+    
+      ```bash
+      nodemon -- index.js --foo=bar
+      ```
+      
+    *Note:* The `--` delimits `nodemon` arguments from arguments passed to `node`.
+1. [`npm-do`](http://www.2ality.com/2016/01/locally-installed-npm-executables.html)
 
-  ```bash
-  npm install -g nodemon
-  ```
-2. Use nodemon to start your server:
+    In node.js, the convention is to prefer **locally installed tools**. For example, every project, Assignment and Exercise will have its own locally installed versioned copy of `nodemon`.
+    1. Install the `npm-do` helper script to run local dependency executables:
+    
+        ```bash
+        npmdo='function npm-do { (PATH=$(npm bin):$PATH; eval $@;) }'
+        echo $npmdo >> ~/.bash_profile                     # Persist alias
+        source ~/.bash_profile                             # Load in current shell
+        ```
+    1. Run executables from the nearest `node_modules/.bin`:
 
-  ```bash
-  nodemon -- index.js --foo=bar
-  ```
-
-  *Note:* The `--` is to separate `nodemon` arguments from `node` arguments for our application.
+        ```bash
+        npm-do nodemon                      # ./node_modules/.bin/nodemon
+        npm-do babel-node index.js          # ./node_modules/.bin/babel-node index.js
+        npm-do babel-node index.js          # `npm bin`/babel-node index.js
+        ```
 
 ## Install an Editor
 
