@@ -129,20 +129,20 @@ We'll configure `eslint` with an `.eslintrc` file at the root of our project and
 
 We'll frequently use  `nodemon` to create a server daemon to watch our project files and auto-restart on changes and crashes.
 
-1. [`nodemon`](https://www.npmjs.com/package/nodemon)
+- [`nodemon`](https://www.npmjs.com/package/nodemon)
     1. Install `nodemon`:
     
-      ```bash
-      npm install -g nodemon
-      ```
+        ```bash
+        npm install -g nodemon
+        ```
     2. Use `nodemon` to start your server:
     
-      ```bash
-      nodemon -- index.js --foo=bar
-      ```
+        ```bash
+        nodemon -- index.js --foo=bar
+        ```
       
     *Note:* The `--` delimits `nodemon` arguments from arguments passed to `node`.
-1. [`npm-do`](http://www.2ality.com/2016/01/locally-installed-npm-executables.html)
+- [`npm-do`](http://www.2ality.com/2016/01/locally-installed-npm-executables.html)
 
     In node.js, the convention is to prefer **locally installed tools**. For example, every project, Assignment and Exercise will have its own locally installed versioned copy of `nodemon`.
     1. Install the `npm-do` helper script to run local dependency executables:
